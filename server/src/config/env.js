@@ -1,6 +1,7 @@
 import crypto from 'node:crypto'
 
-const isProd = process.env.NODE_ENV === 'production'
+// Anything running on Vercel is production, even if NODE_ENV=development was pasted in from a local .env.
+const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL)
 
 let jwtSecret = process.env.JWT_SECRET
 if (!jwtSecret) {

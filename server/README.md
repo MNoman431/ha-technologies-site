@@ -58,3 +58,9 @@ Body `{ "message": "…", "history": [{ "role": "user|assistant", "content": "�
 - **Answers:** with `GROQ_API_KEY` and/or `ANTHROPIC_API_KEY` set, an LLM writes the answer from the retrieved passages only (Groq is tried first, then Anthropic; `CHAT_PROVIDER` forces one). Without a key, or if every provider times out, errors or is rate-limited, the bot quotes the best-matching passages (`mode: "retrieval"`). `mode` is `llm` (with `provider` and `model`), `retrieval` or `no-answer`.
 - **Limits:** message ≤ 800 chars, history ≤ 8 turns, 15 requests/minute per IP.
 - **Checks:** `npm run test:chat` (retrieval and refusal, no network).
+
+## Deploying to Vercel
+Two Vercel projects from the same repo:
+1. **API** — Root Directory **must be `server`** (not the repo root), Framework "Other". `src/app.js` default-exports a request handler and `api/index.js` re-exports it; a missing default export is what causes `Invalid export found in module …/src/app.js`. Env vars: `DATABASE_URL`, `JWT_SECRET` (required in production), `CLIENT_URL` (the client's https origin, no trailing slash), `GROQ_API_KEY` (optional), `NODE_ENV=production`. `api/index.js` + `vercel.json` do the rest.
+2. **Client** — Root Directory `client`, Framework "Vite". Env var: `VITE_API_URL=https://<api-project>.vercel.app/api`. `vercel.json` rewrites every path to `index.html` so deep links like `/services/` work.
+Deploy the API first, then set `VITE_API_URL`, deploy the client, then put the client URL into the API's `CLIENT_URL` and redeploy the API.

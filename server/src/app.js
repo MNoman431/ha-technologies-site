@@ -3,6 +3,7 @@ import express from 'express'
 import helmet from 'helmet'
 import { env } from './config/env.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
+import { initDatabase } from './db/init.js'
 import routes from './routes/index.js'
 
 export function createApp() {
@@ -25,4 +26,23 @@ export function createApp() {
   app.use(notFound)
   app.use(errorHandler)
   return app
+}
+
+// ---- Vercel ----------------------------------------------------------------------------------------------------
+// Vercel's Express detection loads src/app.js and requires a valid DEFAULT export (a request handler). Locally,
+// src/server.js uses createApp() directly, so this does not change `npm run dev`.
+let app
+let ready
+// Migrations are idempotent: run them once per warm instance, and retry on the next request if that failed.
+const ensureDatabase = () => (ready ??= initDatabase().catch((err) => { ready = undefined; throw err }))
+
+export default async function handler(req, res) {
+  try {
+    await ensureDatabase()
+  } catch (err) {
+    console.error(`[db] unavailable: ${err.message}`)
+    return res.status(503).json({ ok: false, message: 'The service is temporarily unavailable. Please try again shortly.' })
+  }
+  app ??= createApp()
+  return app(req, res)
 }
