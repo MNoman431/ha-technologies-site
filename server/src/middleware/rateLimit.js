@@ -1,0 +1,20 @@
+import { rateLimit } from 'express-rate-limit'
+import { env } from '../config/env.js'
+
+const limiter = (windowMinutes, limit, message) =>
+  rateLimit({
+    windowMs: windowMinutes * 60_000,
+    limit,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    // Test hook only: never honoured in production.
+    skip: () => !env.isProd && process.env.DISABLE_RATE_LIMIT === '1',
+    message: { ok: false, message },
+  })
+
+/** Login / signup: slows password guessing and account spam. */
+export const authLimiter = limiter(15, 20, 'Too many attempts. Please wait a few minutes and try again.')
+/** Forgot / reset: stops the endpoint being used to spam an inbox. */
+export const resetLimiter = limiter(15, 8, 'Too many reset requests. Please wait a few minutes and try again.')
+/** Public chat: generous for real visitors, tight enough to protect the LLM budget. */
+export const chatLimiter = limiter(1, 15, 'You’re sending messages very quickly. Please wait a moment and try again.')

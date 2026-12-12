@@ -1,0 +1,227 @@
+{
+ "slug": "web-development-services",
+ "path": "/web-development-services/",
+ "metaTitle": "Web Development Services in Pakistan | HA Technologies",
+ "eyebrow": "WEB DEVELOPMENT COMPANY · HA TECHNOLOGIES",
+ "title": "Web Development Services in Pakistan",
+ "intro": "Is a slow, outdated website costing you customers? HA Technologies builds fast, search-ready websites and web applications that load quickly on any phone and turn visitors into enquiries.",
+ "sections": [
+  {
+   "kind": "summary",
+   "eyebrow": "THE SHORT ANSWER",
+   "title": "What are web development services?",
+   "paragraphs": [
+    "Web development services cover the planning, design, building, testing, launch and maintenance of websites and web applications, from a simple business website to an ecommerce store or customer portal. HA Technologies is a web development company in Islamabad with 16 years of experience, 1,300+ websites and web applications delivered and 1,500+ clients across 9 countries, building on WordPress, Shopify, WooCommerce, Webflow, Laravel, React and Next.js."
+   ]
+  },
+  {
+   "kind": "cards",
+   "eyebrow": "SOUND FAMILIAR?",
+   "title": "Signs your website is costing you customers",
+   "intro": "Each of these has a clear fix, and a free review shows you which one to start with.",
+   "items": [
+    {
+     "title": "It loads slowly",
+     "text": "Pages take more than three seconds on a mobile connection, and visitors leave before they see anything."
+    },
+    {
+     "title": "It breaks on phones",
+     "text": "The layout works on a laptop and falls apart on a small screen, where most of your traffic arrives."
+    },
+    {
+     "title": "Google cannot find it",
+     "text": "You do not appear for your own services, because the site was built without search in mind."
+    },
+    {
+     "title": "Visitors do not act",
+     "text": "People browse and leave without calling, ordering or filling in the form."
+    },
+    {
+     "title": "Every edit needs a developer",
+     "text": "Changing a price or a headline takes days and a support ticket."
+    },
+    {
+     "title": "Security warnings and downtime",
+     "text": "Plugins are out of date, backups do not exist and the site goes down at the worst moment."
+    }
+   ],
+   "outro": "If two or more of these sound familiar, start with the free review."
+  },
+  {
+   "kind": "cards",
+   "eyebrow": "WHAT THE WORK COVERS",
+   "title": "Website development services we offer",
+   "intro": "Our web development services are organized by the type of website you need. Pick the one that matches your goal, or combine several under one team.",
+   "items": [
+    {
+     "title": "Custom Website Development",
+     "text": "A site built around your brand and your customers instead of a purchased template, with clean code and room to grow."
+    },
+    {
+     "title": "Business and Corporate Websites",
+     "text": "Service pages, team profiles, case studies and contact forms that build trust and bring in enquiries, all easy for you to update."
+    },
+    {
+     "title": "Ecommerce Website Development",
+     "text": "Online stores on Shopify and WooCommerce, with local payment gateways, courier integrations and checkouts that keep carts from being abandoned."
+    },
+    {
+     "title": "WordPress and CMS Development",
+     "text": "Custom WordPress themes and plugins your marketing team can manage without a developer, with security hardening and speed tuning included."
+    },
+    {
+     "title": "Web Application Development",
+     "text": "Customer portals, booking systems, dashboards and workflow tools built on Laravel, Node.js, React and Next.js."
+    },
+    {
+     "title": "Landing Page Design and Development",
+     "text": "Focused pages for campaigns, launches and ads, designed to convert and ready to test within one to two weeks."
+    },
+    {
+     "title": "Website Redesign",
+     "text": "A new look, a faster build and clean redirects that keep your existing search rankings intact. We audit what works first and keep it."
+    },
+    {
+     "title": "Website Maintenance and Support",
+     "text": "Updates, backups, security monitoring and speed checks every month, with a named contact when something needs fixing."
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "eyebrow": "OUR COMMITMENTS",
+   "title": "Why businesses choose HA Technologies",
+   "intro": "",
+   "items": [
+    {
+     "title": "Dedicated project manager",
+     "text": "One named person owns your project from kickoff to launch, with a weekly update and a reply to every message within one business day."
+    },
+    {
+     "title": "Transparent pricing",
+     "text": "Every quote lists pages, features, platforms and milestones. Extra requests are priced before work begins, so the figure you approve is the figure you pay."
+    },
+    {
+     "title": "SEO-ready builds from day one",
+     "text": "Clean structure, fast loading, correct headings, schema markup and redirect plans are part of every build."
+    },
+    {
+     "title": "Post-launch support",
+     "text": "Every website includes a 90-day warranty for bug fixes at no extra cost, followed by monthly care plans."
+    },
+    {
+     "title": "Full code and content ownership",
+     "text": "You own the source files, designs, content and domain from final payment, written into the contract before work starts."
+    },
+    {
+     "title": "Redesigns that protect your rankings",
+     "text": "Before we touch a live site, we map every URL that ranks and plan the redirects. If a page is earning visitors, it stays."
+    }
+   ]
+  },
+  {
+   "kind": "steps",
+   "eyebrow": "HOW WE WORK",
+   "title": "A clear process. No surprises.",
+   "intro": "",
+   "items": [
+    {
+     "title": "Discovery and sitemap",
+     "text": "We agree goals, pages, features and a dated plan before any design work starts."
+    },
+    {
+     "title": "UX and visual design",
+     "text": "Layouts and designs you review and approve before development begins."
+    },
+    {
+     "title": "Development and QA",
+     "text": "The build, tested across devices and browsers, with a preview shared every week."
+    },
+    {
+     "title": "Launch and maintenance",
+     "text": "Redirects, speed checks and monitoring at launch, then a care plan to keep it fast and secure."
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "eyebrow": "CONTEXT CHANGES THE STRATEGY",
+   "title": "Built for your industry.",
+   "subtitle": "Based in Islamabad. Working across Pakistan.",
+   "paragraphs": [
+    "Islamabad · Rawalpindi · Lahore · Karachi · Peshawar · Faisalabad · Multan",
+    "Our New York and Dubai offices also support businesses in the US, UK and the Gulf."
+   ]
+  },
+  {
+   "kind": "faq",
+   "eyebrow": "CHOOSE WITH CONFIDENCE",
+   "title": "Good questions. Straight answers.",
+   "faq": [
+    {
+     "q": "What does a web development company do?",
+     "a": "A web development company designs, builds, launches and maintains websites and web applications for businesses. The work covers planning, interface design, front-end and back-end coding, testing, hosting and ongoing updates. HA Technologies provides all of these under one team in Islamabad, from simple business sites to ecommerce stores and custom portals."
+    },
+    {
+     "q": "How much do web development services cost in Pakistan?",
+     "a": "Cost depends on the agreed scope, deliverables, complexity and ongoing support. We confirm the price in a written quotation after reviewing your requirements. Advertising spend, where relevant, is agreed separately from management fees."
+    },
+    {
+     "q": "What is the difference between web design and web development?",
+     "a": "Web design is how a website looks and feels: layout, colors, typography and user experience. Web development is how it works: the code, databases, forms, payments and hosting that make the design function. A good website needs both, and HA Technologies handles design and development in one team so nothing is lost between them."
+    },
+    {
+     "q": "Why choose a web development company in Pakistan over a local Western agency?",
+     "a": "An English-speaking team in Pakistan can provide overlapping working hours with the Gulf, UK and Europe. Compare relevant work, communication and delivery processes rather than location alone. HA Technologies provides a named project manager, a written scope and a 90-day warranty."
+    },
+    {
+     "q": "Which cities in Pakistan does HA Technologies serve?",
+     "a": "HA Technologies serves businesses in Islamabad, Lahore, Karachi, Rawalpindi, Faisalabad, Multan and Peshawar, with delivered work across 9 countries including Pakistan. Our headquarters is at Third Floor, Yasin Plaza, G-7/3 Blue Area, Islamabad, and we also have offices in New York and Dubai. Projects can run in person or fully online."
+    },
+    {
+     "q": "How long does it take to build a website?",
+     "a": "A landing page takes 1 to 2 weeks, a business website 4 to 6 weeks, an ecommerce store 6 to 10 weeks and a custom web application 10 to 16 weeks. The biggest delays come from late content and slow feedback, so we agree a dated plan at the end of discovery and share a preview every week."
+    },
+    {
+     "q": "Do you provide website maintenance after launch?",
+     "a": "Yes. Every website includes a 90-day warranty that covers bug fixes at no charge. After that, monthly care plans cover software updates, backups, security monitoring, uptime checks, speed checks and small content changes. You get a named support contact and a monthly report showing what was done."
+    },
+    {
+     "q": "Who is the best web development company in Pakistan?",
+     "a": "The best web development company in Pakistan is one that can show live websites it built, verified client reviews and measurable results, and can name the people who will work on your project. Compare agencies on Clutch and GoodFirms, speak to past clients and confirm code ownership in writing. HA Technologies welcomes that scrutiny."
+    },
+    {
+     "q": "Is every website you build SEO-friendly?",
+     "a": "Yes, every site we build is SEO-ready from day one: clean structure, correct headings, fast loading, mobile design, schema markup and redirect planning. No agency can promise a specific ranking, because search results depend on competition and content. We build the technical base and can continue with an SEO plan after launch."
+    },
+    {
+     "q": "Which platform should I choose: WordPress, Shopify or custom development?",
+     "a": "Choose WordPress for content-led business sites, Shopify for fast-launching online stores, WooCommerce when you need full control over a store, and custom Laravel or React development for portals and unusual workflows. We recommend the platform after discovery, based on your goals, budget and team, and we explain the trade-offs in plain language."
+    },
+    {
+     "q": "Who owns the website?",
+     "a": "You do. From final payment, you own the source files, design files, content and domain, and this is written into the contract before work begins. We hand over hosting access and documentation at launch. Licensed themes and plugins stay under their own license terms, and we list every one we use."
+    },
+    {
+     "q": "How do we get started?",
+     "a": "Fill in the form on this page or email info@hatechnologies.net with a short description of your website. A web specialist replies within one business day, books a free discovery call and, if you like, runs a free audit of your current site. A written quote follows within about five working days."
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "eyebrow": "START WITH EVIDENCE",
+   "title": "Get a free website audit",
+   "paragraphs": [
+    "We check page speed and Core Web Vitals, mobile usability, technical SEO basics, security and plugin health, then send three prioritized fixes, whether or not you hire us.",
+    "No obligation to continue. Send your details and what you want to achieve."
+   ]
+  }
+ ],
+ "related": [
+  "Software Development",
+  "SEO Services",
+  "Ecommerce Development",
+  "Web Hosting"
+ ]
+}

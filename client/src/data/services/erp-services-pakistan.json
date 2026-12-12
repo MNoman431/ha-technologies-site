@@ -1,0 +1,255 @@
+{
+ "slug": "erp-services-pakistan",
+ "path": "/erp-services-pakistan/",
+ "metaTitle": "ERP Development Services in Pakistan | HA Technologies",
+ "eyebrow": "ERP DEVELOPMENT SERVICES · HA TECHNOLOGIES",
+ "title": "ERP Development Services in Pakistan",
+ "intro": "Bring finance, inventory, sales and people into one connected system. HA Technologies designs ERP solutions around your workflows, with a practical migration plan and a rollout your team can adopt.",
+ "sections": [
+  {
+   "kind": "summary",
+   "eyebrow": "THE SHORT ANSWER",
+   "title": "What is ERP development?",
+   "paragraphs": [
+    "Enterprise resource planning connects the records and workflows that run a business. ERP development brings accounting, procurement, inventory, people and sales into a shared system, with permissions, approvals and reporting appropriate to each department. We assess whether to integrate, customize or build before recommending an approach."
+   ]
+  },
+  {
+   "kind": "cards",
+   "eyebrow": "SOUND FAMILIAR?",
+   "title": "Signs your operations have outgrown your systems",
+   "intro": "Each of these has a clear fix, and a free review shows you which one to start with.",
+   "items": [
+    {
+     "title": "The same data is entered twice",
+     "text": "Separate systems create manual handoffs and inconsistent customer, supplier and stock records."
+    },
+    {
+     "title": "Reports arrive too late",
+     "text": "Teams reconcile spreadsheets instead of reviewing current operational data."
+    },
+    {
+     "title": "Approvals happen in chat",
+     "text": "Decisions lose their context and there is no reliable audit trail."
+    },
+    {
+     "title": "Stock and purchasing do not agree",
+     "text": "Disconnected inventory and procurement make shortages and over-ordering harder to manage."
+    },
+    {
+     "title": "Branches work differently",
+     "text": "Growing operations need shared controls without ignoring local requirements."
+    },
+    {
+     "title": "Your old system cannot connect",
+     "text": "Limited integrations keep customers and teams dependent on manual work."
+    }
+   ],
+   "outro": "If two or more of these sound familiar, start with the free review."
+  },
+  {
+   "kind": "cards",
+   "eyebrow": "WHAT THE WORK COVERS",
+   "title": "ERP services and modules",
+   "intro": "Start with the departments that need the most support. The proposal defines included workflows, integrations, reports and exclusions.",
+   "items": [
+    {
+     "title": "Discovery and workflow mapping",
+     "text": "Document departments, users, approvals and current systems, then prioritize the first release."
+    },
+    {
+     "title": "Finance and accounting",
+     "text": "Plan ledgers, receivables, payables and reconciliation with your finance team and applicable reporting requirements."
+    },
+    {
+     "title": "Inventory and warehouse operations",
+     "text": "Manage items, stock movements, locations and visibility across agreed warehouses."
+    },
+    {
+     "title": "Procurement and suppliers",
+     "text": "Connect purchase requests, approvals, orders and goods receipts to inventory and finance."
+    },
+    {
+     "title": "Sales and CRM",
+     "text": "Connect leads, customers, quotations and orders to operational records and follow-up."
+    },
+    {
+     "title": "HR and payroll workflows",
+     "text": "Scope employee records, leave, attendance and payroll rules with your HR and finance teams."
+    },
+    {
+     "title": "Reporting and dashboards",
+     "text": "Define the operational questions each department needs answered and build role-appropriate reports."
+    },
+    {
+     "title": "Integrations and APIs",
+     "text": "Connect existing accounting, ecommerce, payments or specialist systems where compatibility permits."
+    },
+    {
+     "title": "Data migration",
+     "text": "Map records, clean source data, rehearse imports and reconcile results before switching over."
+    },
+    {
+     "title": "Security and access controls",
+     "text": "Define department permissions, approval authority and audit logging according to your requirements."
+    },
+    {
+     "title": "Training and phased rollout",
+     "text": "Prepare user guidance, department champions and acceptance checks before each rollout stage."
+    },
+    {
+     "title": "Support and improvement",
+     "text": "Agree support responsibilities, updates and a review cycle for the system after launch."
+    }
+   ]
+  },
+  {
+   "kind": "cards",
+   "eyebrow": "OUR COMMITMENTS",
+   "title": "A business change, not just a software installation",
+   "intro": "",
+   "items": [
+    {
+     "title": "Workflows before features",
+     "text": "Start with how your team works and what must change, rather than buying modules by name."
+    },
+    {
+     "title": "A migration you can inspect",
+     "text": "Use rehearsals, reconciliations and acceptance checks before relying on imported data."
+    },
+    {
+     "title": "Clear responsibilities",
+     "text": "Agree what your team supplies, what we deliver and who approves each milestone."
+    },
+    {
+     "title": "Adoption is part of delivery",
+     "text": "Include training and operational handover in the implementation plan."
+    },
+    {
+     "title": "Connected, not replaced by default",
+     "text": "Assess existing systems before deciding what to keep, connect or retire."
+    },
+    {
+     "title": "Defined support arrangements",
+     "text": "Set expectations for incident handling, maintenance and future changes in writing."
+    }
+   ]
+  },
+  {
+   "kind": "steps",
+   "eyebrow": "HOW WE WORK",
+   "title": "A clear process. No surprises.",
+   "intro": "",
+   "items": [
+    {
+     "title": "Discovery",
+     "text": "Map workflows, systems, departments and constraints."
+    },
+    {
+     "title": "Scope and solution design",
+     "text": "Agree modules, integrations, reporting and acceptance criteria."
+    },
+    {
+     "title": "Configuration and development",
+     "text": "Deliver reviewable stages with department feedback."
+    },
+    {
+     "title": "Migration rehearsal",
+     "text": "Test imports and reconcile records with the source systems."
+    },
+    {
+     "title": "Testing and acceptance",
+     "text": "Validate permissions, critical workflows and reports with nominated users."
+    },
+    {
+     "title": "Training and rollout",
+     "text": "Introduce the system in agreed stages with a contingency plan."
+    },
+    {
+     "title": "Support and review",
+     "text": "Review adoption, resolve issues and plan improvements."
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "eyebrow": "CONTEXT CHANGES THE STRATEGY",
+   "title": "Built for your industry.",
+   "subtitle": "Based in Islamabad. Working across Pakistan.",
+   "paragraphs": [
+    "Islamabad · Rawalpindi · Lahore · Karachi · Peshawar · Faisalabad · Multan",
+    "Our New York and Dubai offices also support businesses in the US, UK and the Gulf."
+   ]
+  },
+  {
+   "kind": "faq",
+   "eyebrow": "CHOOSE WITH CONFIDENCE",
+   "title": "Good questions. Straight answers.",
+   "faq": [
+    {
+     "q": "What are ERP development services?",
+     "a": "ERP services cover business discovery, solution design, configuration or development, integrations, data migration, testing, training and support. The exact work depends on your departments and current systems."
+    },
+    {
+     "q": "Do I need a custom ERP or an existing platform?",
+     "a": "An existing platform may suit standard workflows. Custom development or targeted extensions may suit specialist processes. We assess both options and explain the trade-offs before recommending a solution."
+    },
+    {
+     "q": "Which modules can we start with?",
+     "a": "Finance, inventory, procurement, sales, CRM, HR and reporting can be considered. Start with the operational priority and the dependencies between departments rather than implementing everything at once."
+    },
+    {
+     "q": "How much does an ERP project cost?",
+     "a": "Cost depends on modules, users, integrations, migration complexity and support. We prepare a written quotation after discovery rather than publishing a fixed package."
+    },
+    {
+     "q": "How long does implementation take?",
+     "a": "The schedule depends on scope and data readiness. Your proposal defines phases, milestones, client responsibilities and acceptance checks before work begins."
+    },
+    {
+     "q": "Can you migrate records from spreadsheets or our old ERP?",
+     "a": "We assess the available export formats, map and clean the records, rehearse imports and reconcile the results. Migration feasibility and responsibilities are confirmed during discovery."
+    },
+    {
+     "q": "Can the ERP connect to our existing systems?",
+     "a": "We review APIs, access permissions and data formats before committing to an integration. Where an API is unavailable, we discuss alternative methods and their limitations."
+    },
+    {
+     "q": "How do you manage access and security?",
+     "a": "Permissions are defined by role and department, with approval controls and audit logs according to scope. Hosting, backup and security responsibilities are agreed in the solution design."
+    },
+    {
+     "q": "Can we roll out one branch or department first?",
+     "a": "Yes, a phased rollout can reduce disruption. The pilot scope, success checks and expansion plan are agreed before implementation."
+    },
+    {
+     "q": "Will our team receive training?",
+     "a": "Training and user documentation can be included for the agreed modules and roles. We define the sessions, participants and handover requirements in your proposal."
+    },
+    {
+     "q": "What happens after launch?",
+     "a": "We agree a support arrangement covering responsibilities, issue reporting, response expectations and updates. Additional modules and workflow changes are scoped separately."
+    },
+    {
+     "q": "Do you provide a real estate ERP?",
+     "a": "READ ERP has its own Real Estate ERP page. We can discuss that product alongside your property operations and integration requirements."
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "eyebrow": "START WITH EVIDENCE",
+   "title": "Start with your operational priorities",
+   "paragraphs": [
+    "Share your departments, current tools and the workflows that need improvement. We will discuss the right scope for discovery and an implementation plan.",
+    "No obligation to continue. Send your details and what you want to achieve."
+   ]
+  }
+ ],
+ "related": [
+  "Software Development",
+  "SaaS Development",
+  "Cloud & DevOps",
+  "Business Automation"
+ ]
+}

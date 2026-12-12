@@ -1,0 +1,112 @@
+{
+ "slug": "who-should-approve-transactions-in-your-new-erp-2026-11-18",
+ "title": "Who Should Approve Transactions in Your New ERP?",
+ "date": "2026-11-18",
+ "category": "Tech news",
+ "excerpt": "Map ERP approvals before choosing software, migrating permissions or going live. A practical guide for owners in Pakistan and international markets.",
+ "metaTitle": "Who Should Approve Transactions in Your New ERP? | HA Technologies",
+ "body": [
+  {
+   "k": "h2",
+   "t": "Set approval rules before configuring the software"
+  },
+  {
+   "k": "p",
+   "t": "Your new ERP should assign approval authority according to business responsibility, transaction risk and independent review, not simply copy job titles or existing spreadsheet access. Before selecting a platform, decide who can create, approve, change and reverse each important transaction. For smaller businesses, where people hold several roles, document an alternative review rather than pretending every duty can be separated."
+  },
+  {
+   "k": "p",
+   "t": "This is a useful starting point for an ERP engagement with HA Technologies: map the decisions that move money, stock and accounting records, then use those decisions to guide selection, migration and implementation readiness. A system that processes transactions quickly but leaves authority unclear has not solved the underlying operational problem."
+  },
+  {
+   "k": "h2",
+   "t": "Current context: security needs an operating owner"
+  },
+  {
+   "k": "p",
+   "t": "Reported context: TechJuice reports that Pakistan’s National CERT has introduced an online cybersecurity course covering threat detection, security monitoring and incident response. That is a workforce-training development, not evidence that any particular ERP product or implementation is secure."
+  },
+  {
+   "k": "p",
+   "t": "Practical implication: for businesses in Pakistan and internationally, ERP access should have named owners and a review process. Security is not only a technical configuration task. Someone must decide whether a user should be able to change supplier payment details, release payments or export sensitive records. The recommendations below are general implementation guidance, not findings from that report."
+  },
+  {
+   "k": "h2",
+   "t": "Map the process, including exceptions"
+  },
+  {
+   "k": "p",
+   "t": "Start with one complete workflow, such as purchase request through supplier payment. Record the trigger, required information, person responsible, approval conditions and evidence retained at every step. Include handoffs between procurement, warehouse staff and finance. Map what actually happens today before agreeing on the future process."
+  },
+  {
+   "k": "p",
+   "t": "Then test exceptions: an urgent purchase, a partial delivery, an invoice mismatch, an absent approver and a supplier bank-account change. Decide which cases should stop, which can proceed with documented approval and which require later review. Set approval limits from your own financial exposure and operating needs, not a software vendor’s default settings."
+  },
+  {
+   "k": "p",
+   "t": "For multi-company or international operations, identify where entities need different approval rules, currencies or accounting treatment. Have finance and appropriate local advisers validate statutory requirements rather than assuming one country’s configuration applies everywhere."
+  },
+  {
+   "k": "h2",
+   "t": "Turn the map into ERP selection criteria"
+  },
+  {
+   "k": "p",
+   "t": "Ask shortlisted vendors to demonstrate your workflow using sample records. Can the system prevent a requester from approving their own purchase? Can delegated authority expire automatically? Does changing a sensitive field trigger another approval? Can reviewers see who changed a record and when?"
+  },
+  {
+   "k": "p",
+   "t": "Compare how each requirement is delivered: standard configuration, an additional module, an integration or custom development. Request a written explanation of ongoing support and upgrade implications. A polished demonstration is less useful than a repeatable test with an agreed expected result."
+  },
+  {
+   "k": "p",
+   "t": "Prefer the option that handles essential controls without unnecessary complexity. If a critical approval depends on email outside the ERP, establish how the decision will be captured and linked to the transaction before accepting that workaround."
+  },
+  {
+   "k": "h2",
+   "t": "Migrate responsibility, not just records"
+  },
+  {
+   "k": "p",
+   "t": "Data migration must account for authority as well as balances and master data. Clean up inactive users, duplicate suppliers and obsolete approval assignments. Map legacy roles to approved new roles instead of importing every historical permission."
+  },
+  {
+   "k": "p",
+   "t": "Pay particular attention to open transactions. An outstanding purchase order may already have approval, while a disputed invoice may need to remain blocked. Agree how those states will transfer, what supporting evidence remains accessible and who will reconcile the migrated results."
+  },
+  {
+   "k": "p",
+   "t": "Use trial migrations to check record counts, financial totals and workflow states. Business owners should sign off on the results relevant to their processes; successful file loading alone does not establish readiness."
+  },
+  {
+   "k": "h2",
+   "t": "Use a practical go-live checklist"
+  },
+  {
+   "k": "p",
+   "t": "Before launch, confirm: each critical workflow has an owner; the approval matrix is signed off; user permissions have been reviewed; both permitted and prohibited actions have been tested; migrated balances and open items reconcile; deputies are assigned; and users have practised exception handling."
+  },
+  {
+   "k": "p",
+   "t": "Also confirm who monitors access changes, who supports blocked transactions and who can authorise a cutover pause. Document recovery arrangements and test backup restoration. Avoid shared logins, permanent emergency permissions and unrestricted access granted merely to clear testing problems."
+  },
+  {
+   "k": "p",
+   "t": "Proceed when critical controls work and responsible staff can operate them. Delay the affected scope if users can bypass essential approvals, migration differences remain unexplained or support ownership is unresolved."
+  },
+  {
+   "k": "h2",
+   "t": "Next step: scope one workflow first"
+  },
+  {
+   "k": "p",
+   "t": "For a scoped ERP enquiry with HA Technologies, share one troublesome workflow, your current systems, the teams involved and any entity or country requirements. Ask for a proposed discovery scope covering process mapping, selection tests, migration responsibilities and readiness evidence. That gives you a concrete basis for deciding whether a wider implementation engagement is justified."
+  }
+ ],
+ "sources": [
+  "Pakistan Launches Online Cybersecurity Certification Course — techjuice.pk"
+ ],
+ "related": [
+  "ERP services"
+ ]
+}

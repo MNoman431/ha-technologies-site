@@ -1,0 +1,25 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# secrets — never commit real environment files (only *.example templates are tracked)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.p12
+
+# local tooling / scratch
+.fidelity/
+.claude/settings.local.json
+.claude/projects/
+*.log
+.DS_Store
+Thumbs.db
+.devpid

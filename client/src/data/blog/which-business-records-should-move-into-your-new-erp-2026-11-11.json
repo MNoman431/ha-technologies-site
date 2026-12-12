@@ -1,0 +1,120 @@
+{
+ "slug": "which-business-records-should-move-into-your-new-erp-2026-11-11",
+ "title": "Which Business Records Should Move Into Your New ERP?",
+ "date": "2026-11-11",
+ "category": "Tech news",
+ "excerpt": "Plan ERP migration around essential records, process ownership and reconciliation, with practical checks for selection and implementation readiness.",
+ "metaTitle": "Which Business Records Should Move Into Your New ERP? | HA Technologies",
+ "body": [
+  {
+   "k": "h2",
+   "t": "The direct answer: migrate what operations need"
+  },
+  {
+   "k": "p",
+   "t": "Your new ERP should receive the records needed to run agreed business processes, support opening balances and meet applicable recordkeeping requirements. That does not automatically mean importing every spreadsheet, attachment and historical transaction. Decide what to migrate, what to retain in a searchable archive and what can be deleted only after checking retention obligations."
+  },
+  {
+   "k": "p",
+   "t": "For owners in Pakistan and internationally, this is a business decision before it is a technical task. Carrying duplicate customers, inconsistent product codes or unexplained balances into a new system preserves old problems. ERP services should help establish which records are trustworthy and who can approve them, rather than simply transfer files."
+  },
+  {
+   "k": "h2",
+   "t": "Reported context: migration copies also need protection"
+  },
+  {
+   "k": "p",
+   "t": "Ars Technica reports that a researcher found publicly accessible Grok Build applications exposing confidential information. The supplied report concerns coding applications, not ERP systems, and does not establish that any ERP product is affected."
+  },
+  {
+   "k": "p",
+   "t": "The practical implication is broader: copying business information into a new environment creates another place that needs access controls. During ERP implementation, exports, staging databases and test environments deserve explicit protection. Use masked or synthetic records for early demonstrations where possible, and agree who may access real data, where it will be stored and when temporary copies will be removed."
+  },
+  {
+   "k": "h2",
+   "t": "Map the process before choosing the records"
+  },
+  {
+   "k": "p",
+   "t": "Start with one complete workflow, such as order-to-cash. Document how a customer is created, credit is approved, stock is allocated, goods are dispatched, an invoice is issued and payment is matched. Include exceptions such as partial deliveries, returns and disputed payments. For each step, identify its owner and required information."
+  },
+  {
+   "k": "p",
+   "t": "Then connect the workflow to migration scope. An unpaid invoice may need its customer account, currency, due date and remaining balance. An unfinished purchase order may need supplier details, outstanding quantities and receipt history. Moving an isolated transaction without its dependencies can leave users unable to complete the work."
+  },
+  {
+   "k": "p",
+   "t": "Ask process owners to distinguish essential controls from habits inherited from old software. This prevents migration planning from becoming an expensive attempt to reproduce every historical workaround."
+  },
+  {
+   "k": "h2",
+   "t": "Make migration a test of ERP selection"
+  },
+  {
+   "k": "p",
+   "t": "Before selecting a platform, ask shortlisted providers to demonstrate a small, representative migration using masked sample records. Include a duplicate customer, an open invoice, a partial receipt and a product with multiple units of measure. Evaluate rejected records and correction steps, not just successful imports."
+  },
+  {
+   "k": "p",
+   "t": "Decision criteria should include supported data relationships, validation rules, audit trails, permission controls, reconciliation reports and usable exports. Confirm whether migration tools and specialist work are included in the proposed scope or separately charged. Do not assume a CSV import feature covers complex transaction history."
+  },
+  {
+   "k": "p",
+   "t": "For a Pakistan-based operation, have finance advisers confirm relevant tax fields and recordkeeping needs. For international entities, also check currencies, legal-entity separation and applicable data-handling requirements. A standard demonstration is not proof that these requirements are satisfied."
+  },
+  {
+   "k": "h2",
+   "t": "A practical migration checklist"
+  },
+  {
+   "k": "p",
+   "t": "1. Inventory the sources: list spreadsheets, accounting systems, stock records, attachments and integrations. Identify the authoritative source where records conflict."
+  },
+  {
+   "k": "p",
+   "t": "2. Classify each dataset: mark it for migration, archival or approved deletion. Set retention and access requirements for the archive rather than treating it as an unmanaged backup."
+  },
+  {
+   "k": "p",
+   "t": "3. Assign owners: name the people who approve customer, supplier, product, inventory and financial records. Technical staff can transform data, but should not guess missing business meaning."
+  },
+  {
+   "k": "p",
+   "t": "4. Clean and map: resolve duplicates, standardise codes and units, document field conversions and maintain a log of unresolved exceptions."
+  },
+  {
+   "k": "p",
+   "t": "5. Rehearse and reconcile: compare source and destination counts, balances and relevant stock quantities. Investigate differences and obtain business-owner sign-off."
+  },
+  {
+   "k": "p",
+   "t": "6. Prepare cutover: define the entry freeze, final extraction, late-transaction handling, access changes and recovery procedure. Agree who has authority to proceed or postpone."
+  },
+  {
+   "k": "h2",
+   "t": "Pitfalls and the go-live decision"
+  },
+  {
+   "k": "p",
+   "t": "Common pitfalls include migrating everything for convenience, losing document links, assuming historical transactions will behave identically in a different accounting model and accepting a successful upload as proof of accuracy. Another is retaining old systems without budgeting for secure, reliable access."
+  },
+  {
+   "k": "p",
+   "t": "Proceed when critical workflows pass user acceptance testing, opening positions reconcile, permissions are approved and staff can complete essential tasks. Postpone when material differences remain unexplained or ownership is unclear. An archive can reduce migration scope, but only if authorised users can retrieve the records they need."
+  },
+  {
+   "k": "h2",
+   "t": "Next step: scope the decision before the transfer"
+  },
+  {
+   "k": "p",
+   "t": "For a scoped enquiry with HA Technologies, share your current systems, legal entities, main workflows and categories of historical records. Request a defined discovery scope covering process maps, ERP selection criteria, migration boundaries and readiness checks. Start with a data inventory rather than sending sensitive exports before access and handling arrangements are agreed."
+  }
+ ],
+ "sources": [
+  "Grok Build coding agent leaks oodles of confidential info, some belonging to SpaceXSI — arstechnica.com"
+ ],
+ "related": [
+  "ERP services"
+ ]
+}

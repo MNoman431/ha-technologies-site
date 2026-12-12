@@ -1,0 +1,172 @@
+{
+ "slug": "outsourcing-services",
+ "path": "/outsourcing-services/",
+ "metaTitle": "Outsourcing Services Services in Pakistan | HA Technologies",
+ "eyebrow": "Engineering · HA Technologies",
+ "title": "Outsourcing Services Services in Pakistan.",
+ "intro": "Discuss the expertise and working arrangements your team needs to keep delivery moving.",
+ "sections": [
+  {
+   "kind": "summary",
+   "eyebrow": "The short answer",
+   "title": "What we do.",
+   "paragraphs": [
+    "HA Technologies provides outsourcing services for businesses in Pakistan and international markets. The service combines skills assessment, delivery planning, team coordination with a project-specific delivery plan. Requirements, responsibilities and success criteria are established before the work begins, so the solution fits the business rather than a standard template."
+   ]
+  },
+  {
+   "kind": "cards",
+   "eyebrow": "Is this the right next step?",
+   "title": "Start with the challenge. Not a list of deliverables.",
+   "intro": "Discuss the expertise and working arrangements your team needs to keep delivery moving. We start by understanding where your business is now and what needs to change.",
+   "items": [
+    {
+     "title": "When outsourcing services makes sense",
+     "bullets": [
+      "Your current tools no longer fit the way your business works.",
+      "Customers or colleagues struggle with slow, disconnected workflows.",
+      "You need a reliable delivery plan, not just another technical proposal."
+     ]
+    },
+    {
+     "title": "What we work towards",
+     "bullets": [
+      "A user experience shaped around the tasks that matter most.",
+      "A build plan covering integrations, testing and deployment needs.",
+      "Documentation and agreed handover or support arrangements."
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "eyebrow": "Make the first conversation count",
+   "title": "Bring your goals. We’ll help shape the brief.",
+   "paragraphs": [
+    "Tell us about required skills and team roles and project duration and working arrangements, your priorities and the constraints that matter. We review the requirements before proposing scope, milestones and cost."
+   ]
+  },
+  {
+   "kind": "cards",
+   "eyebrow": "The right expertise",
+   "title": "A complete approach to outsourcing services.",
+   "intro": "Choose the capabilities your project needs. Every proposal defines what is included and what success looks like.",
+   "items": [
+    {
+     "title": "Skills assessment",
+     "text": "Skills assessment scoped around your goals, existing setup and the deliverables your outsourcing services project needs."
+    },
+    {
+     "title": "Delivery planning",
+     "text": "Delivery planning scoped around your goals, existing setup and the deliverables your outsourcing services project needs."
+    },
+    {
+     "title": "Team coordination",
+     "text": "Team coordination scoped around your goals, existing setup and the deliverables your outsourcing services project needs."
+    },
+    {
+     "title": "Engineering support",
+     "text": "Engineering support scoped around your goals, existing setup and the deliverables your outsourcing services project needs."
+    },
+    {
+     "title": "Quality checks",
+     "text": "Quality checks scoped around your goals, existing setup and the deliverables your outsourcing services project needs."
+    },
+    {
+     "title": "Documentation",
+     "text": "Documentation scoped around your goals, existing setup and the deliverables your outsourcing services project needs."
+    }
+   ]
+  },
+  {
+   "kind": "steps",
+   "eyebrow": "How we work",
+   "title": "A clear path. From brief to better.",
+   "intro": "",
+   "items": [
+    {
+     "title": "Needs assessment",
+     "text": "Start with the business need, validate the approach, then build with confidence."
+    },
+    {
+     "title": "Scope & team planning",
+     "text": "Map users, workflows, integrations and technical constraints before defining the scope."
+    },
+    {
+     "title": "Coordinated delivery",
+     "text": "Make the key design and architecture decisions, with an agreed route to delivery."
+    },
+    {
+     "title": "Review & handover",
+     "text": "Build in reviewable stages. Test functionality, security and the user experience."
+    },
+    {
+     "title": "Let’s find the right approach for your business.",
+     "text": "Plan deployment, documentation and the support your team needs after launch."
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "eyebrow": "Platforms & expertise",
+   "title": "The tools that fit the job.",
+   "paragraphs": [
+    "Technology is a means, not the brief. We select the setup to suit your requirements and existing environment."
+   ]
+  },
+  {
+   "kind": "work",
+   "eyebrow": "Selected work",
+   "title": "Real challenges. Meaningful outcomes."
+  },
+  {
+   "kind": "text",
+   "eyebrow": "Built around your world",
+   "title": "Different industries. The same commitment.",
+   "paragraphs": [
+    "Context changes everything. We connect technology and strategy to the way your industry actually works."
+   ]
+  },
+  {
+   "kind": "text",
+   "eyebrow": "Engagement & pricing",
+   "title": "A proposal. Not a guess.",
+   "paragraphs": [
+    "Project scope, required expertise, delivery milestones and ongoing support determine the cost. A one-off project and an ongoing engagement have different needs. Share your brief for a tailored quotation, with deliverables and exclusions agreed before work starts.",
+    "Scope and timelines are reviewed together so the proposal reflects your actual priorities."
+   ]
+  },
+  {
+   "kind": "faq",
+   "eyebrow": "Questions, answered",
+   "title": "A little clarity goes a long way.",
+   "faq": [
+    {
+     "q": "What is included in outsourcing services?",
+     "a": "Skills assessment, Delivery planning, Team coordination, Engineering support, Quality checks, Documentation can be included in your project. The proposal defines the exact deliverables, dependencies and responsibilities for your business."
+    },
+    {
+     "q": "How much does outsourcing services cost?",
+     "a": "Pricing depends on the scope, complexity, integrations and ongoing support you need. Share your requirements using the quotation form for a proposal tailored to your project."
+    },
+    {
+     "q": "How long will my project take?",
+     "a": "A delivery schedule is agreed after requirements and dependencies have been reviewed. Your proposal identifies milestones, client approvals and any external factors that affect launch."
+    },
+    {
+     "q": "Can you work with my existing systems?",
+     "a": "Yes. Share your current website, tools or infrastructure in your brief so the team can assess compatibility, migration needs and the safest implementation approach."
+    },
+    {
+     "q": "How do we get started?",
+     "a": "Submit your project brief. The team reviews your requirements, discusses the scope with you and prepares a proposal before work starts."
+    }
+   ]
+  }
+ ],
+ "related": [
+  "Software Development",
+  "Web Development",
+  "ERP Development"
+ ]
+}

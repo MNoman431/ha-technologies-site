@@ -1,0 +1,116 @@
+{
+ "slug": "how-will-you-know-your-new-business-software-is-finished-2026-11-15",
+ "title": "How Will You Know Your New Business Software Is Finished?",
+ "date": "2026-11-15",
+ "category": "Tech news",
+ "excerpt": "Define software acceptance criteria before signing a proposal, compare ready-made and custom options, and avoid disputes over what “finished” means.",
+ "metaTitle": "How Will You Know Your New Business Software Is Finished? | HA Technologies",
+ "body": [
+  {
+   "k": "h2",
+   "t": "Agree on proof of completion before development starts"
+  },
+  {
+   "k": "p",
+   "t": "Your software is finished when it passes agreed business tests, not simply when every screen has been built. Before approving a proposal, define what users must accomplish, which records must remain accurate, who can authorise sensitive actions, and what evidence will demonstrate success. These are acceptance criteria: observable conditions for accepting the work."
+  },
+  {
+   "k": "p",
+   "t": "For owners in Pakistan and internationally, this makes software proposals easier to compare. Instead of buying a vague promise such as “a complete attendance solution,” you buy a defined outcome with clear boundaries. Apply the same tests to a ready-made product, a configured platform and a custom development proposal."
+  },
+  {
+   "k": "h2",
+   "t": "Pakistan context: a digital system is not yet a defined scope"
+  },
+  {
+   "k": "p",
+   "t": "Reported context: TechJuice reports that the AJK government has announced plans for digital attendance in schools, alongside filling vacant teaching posts. The supplied report describes an intended initiative, not a completed implementation or evidence of improved attendance."
+  },
+  {
+   "k": "p",
+   "t": "Practical implication: “digital attendance” names a category, but it does not specify how a system should behave. A private school, factory or services business considering similar software still needs to define corrections, approvals, reporting and access. The examples below are general scoping advice, not claims about the AJK project."
+  },
+  {
+   "k": "h2",
+   "t": "Turn feature names into testable business requirements"
+  },
+  {
+   "k": "p",
+   "t": "Start with one important workflow. For an attendance system, an illustrative requirement might be: “An authorised supervisor can correct a missing entry, must provide a reason, and cannot overwrite the original record without leaving a history.” This tells a supplier far more than “include attendance editing.”"
+  },
+  {
+   "k": "p",
+   "t": "Specify the expected result as well: after approval, the corrected entry appears in the agreed report, while the original value, approver and reason remain visible to authorised reviewers. Then test a rejected action, such as an ordinary employee attempting the same correction."
+  },
+  {
+   "k": "p",
+   "t": "Separate launch requirements from later improvements. Record what is excluded, including any payroll integration, historical data cleanup or device procurement that is not part of the agreement. Otherwise, different assumptions can survive until the final demonstration."
+  },
+  {
+   "k": "h2",
+   "t": "A practical acceptance checklist"
+  },
+  {
+   "k": "p",
+   "t": "Business outcome: name the task, the responsible user and the expected result. Assign an owner who can decide whether the result meets the business need."
+  },
+  {
+   "k": "p",
+   "t": "Test inputs: prepare representative, preferably synthetic records, including missing fields, duplicates and boundary dates. Record the expected output before testing begins."
+  },
+  {
+   "k": "p",
+   "t": "Permissions and history: identify who can view, create, approve, change and export records. Specify which actions need an audit trail and who may inspect it."
+  },
+  {
+   "k": "p",
+   "t": "Integrations and failures: define what happens when another system rejects a request or becomes unavailable. Include how users identify failed work and retry it without creating duplicates."
+  },
+  {
+   "k": "p",
+   "t": "Operational readiness: agree on representative usage conditions, backup and restoration checks, support responsibilities, documentation and administrator handover. Set measurable performance targets together rather than accepting an undefined promise of speed."
+  },
+  {
+   "k": "p",
+   "t": "Sign-off: state who runs the tests, how defects are recorded, which defects block acceptance and how fixes are retested. Distinguish acceptance from ongoing maintenance."
+  },
+  {
+   "k": "h2",
+   "t": "Use the tests to compare buying and building"
+  },
+  {
+   "k": "p",
+   "t": "Prefer buying when an existing product passes the essential workflow tests with manageable configuration, suitable data access and acceptable ongoing costs. Ask vendors to demonstrate your scenarios rather than only their standard sales presentation."
+  },
+  {
+   "k": "p",
+   "t": "Consider custom development when a necessary workflow cannot be supported reliably by available products, or when workarounds create unacceptable operational risk. Configuration or a limited integration may be enough when only a small gap remains."
+  },
+  {
+   "k": "p",
+   "t": "Compare the full commitment: implementation, migration, subscriptions, hosting, support, upgrades and eventual data export. A failed test should prompt a decision about business importance, not automatically become a request for more custom code."
+  },
+  {
+   "k": "h2",
+   "t": "Avoid acceptance disputes and take a small next step"
+  },
+  {
+   "k": "p",
+   "t": "Common pitfalls include testing only successful transactions, treating a polished demonstration as proof of readiness, and letting several managers give conflicting approvals. Another is introducing new requirements during sign-off without acknowledging their effect on scope, cost or timing. Agree on a change process before work starts."
+  },
+  {
+   "k": "p",
+   "t": "Make final acceptance an evidence-based decision, supported by test results and an agreed list of any remaining issues. Align payment milestones with clearly defined deliverables and acceptance terms."
+  },
+  {
+   "k": "p",
+   "t": "For a scoped enquiry with HA Technologies, share one priority workflow, your current tools, sample outputs without sensitive data, and the conditions that would make the project successful. Ask to define the acceptance checklist and assess product fit before committing to a wider software build."
+  }
+ ],
+ "sources": [
+  "AJK to Introduce Digital Attendance System in Schools — techjuice.pk"
+ ],
+ "related": [
+  "Software development"
+ ]
+}

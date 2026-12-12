@@ -1,0 +1,108 @@
+{
+ "slug": "what-should-you-own-when-you-commission-business-software-2026-11-22",
+ "title": "What Should You Own When You Commission Business Software?",
+ "date": "2026-11-22",
+ "category": "Tech news",
+ "excerpt": "A practical guide to software ownership, access and handover requirements before choosing a developer or comparing custom software with subscriptions.",
+ "metaTitle": "What Should You Own When You Commission Business Software? | HA Technologies",
+ "body": [
+  {
+   "k": "h2",
+   "t": "Secure business continuity, not just a finished application"
+  },
+  {
+   "k": "p",
+   "t": "Before commissioning software, agree what your business will own, what it will license and what it must be able to access independently. The goal is not necessarily to own every component. It is to keep operating, retrieve your information and change providers without discovering that essential assets are outside your control."
+  },
+  {
+   "k": "p",
+   "t": "This matters for owners in Pakistan and internationally. A working application can still create dependency if one supplier controls the hosting account, deployment process or only usable copy of the code. Treat ownership and handover as requirements to settle before comparing proposals, rather than details to resolve at launch."
+  },
+  {
+   "k": "h2",
+   "t": "Separate ownership, licensing and access"
+  },
+  {
+   "k": "p",
+   "t": "Ownership concerns legal rights in deliverables such as custom code, designs and documentation. Licensing determines how you may use components owned by others. Access determines whether your team can actually reach the accounts, records and tools needed to run the system. A proposal should address all three separately."
+  },
+  {
+   "k": "p",
+   "t": "Buying development services does not, by itself, tell you which rights transfer. Ask the agreement to distinguish newly created work from the supplier’s existing tools and third-party components. Where rights, jurisdictions or sensitive information are material, obtain appropriate legal advice rather than relying on a general promise that the software is yours."
+  },
+  {
+   "k": "p",
+   "t": "Access is equally important. Having a copy of the source code does not mean another developer can deploy it. They may also need build instructions, configuration details, database definitions and access to external services."
+  },
+  {
+   "k": "h2",
+   "t": "Use this checklist before requesting quotations"
+  },
+  {
+   "k": "p",
+   "t": "1. List the operational assets. Include source-code repositories, domains, hosting, databases, integrations, design files and technical documentation. For each, identify the intended owner, account administrator and person responsible for ongoing payment."
+  },
+  {
+   "k": "p",
+   "t": "2. Define account control. Decide which services should be registered under business-controlled accounts. Give suppliers appropriate permissions instead of sharing a single administrator login, and document how access will be removed when an engagement ends."
+  },
+  {
+   "k": "p",
+   "t": "3. Specify data portability. Identify the records, attachments and relationships you need to export. State the required format and ask how another system could interpret it. An export is less useful if it omits supporting files or leaves fields unexplained."
+  },
+  {
+   "k": "p",
+   "t": "4. Request a component and dependency list. Ask the supplier to identify third-party services, reusable components and relevant licence obligations. Clarify which subscriptions continue after delivery and what happens if a dependency becomes unavailable."
+  },
+  {
+   "k": "p",
+   "t": "5. Make handover a deliverable. Request deployment instructions, a configuration inventory, backup and restoration procedures, and operating notes. Keep passwords and other secrets in an appropriate access-management process, not embedded in ordinary documents."
+  },
+  {
+   "k": "p",
+   "t": "6. Define transition assistance. Agree the scope, charging basis and responsibilities for helping a replacement provider. Include how business information will be returned or deleted, subject to applicable retention obligations."
+  },
+  {
+   "k": "h2",
+   "t": "Let these requirements shape build versus buy"
+  },
+  {
+   "k": "p",
+   "t": "An established software product may be suitable when its standard workflows meet your needs and its export, administration and cancellation arrangements are acceptable. You generally do not need to own its underlying code, but you should understand how you would leave it."
+  },
+  {
+   "k": "p",
+   "t": "Custom development may be worth considering when important workflows cannot be handled adequately by available products and your business can support ongoing maintenance. Clear rights and transferable operating knowledge then become part of the purchasing decision, not optional extras."
+  },
+  {
+   "k": "p",
+   "t": "A mixed approach can also work: use a purchased platform and commission a limited integration or extension. Check both sides of that arrangement. Owning the extension does not remove restrictions imposed by the platform it depends on."
+  },
+  {
+   "k": "h2",
+   "t": "Avoid promises that cannot be tested"
+  },
+  {
+   "k": "p",
+   "t": "Be cautious about phrases such as full ownership or complete handover without a schedule of deliverables. Also avoid assuming that business-owned accounts eliminate dependency. Undocumented configuration and manual processes can still make a supplier difficult to replace."
+  },
+  {
+   "k": "p",
+   "t": "Ask each shortlisted provider to explain how an authorised replacement team would restore and deploy the software using the proposed handover materials. Compare the completeness of that answer alongside functional fit, maintenance responsibilities and ongoing costs. This is a continuity check, not a demand that suppliers disclose unrelated proprietary work."
+  },
+  {
+   "k": "h2",
+   "t": "Start with a scoped requirements enquiry"
+  },
+  {
+   "k": "p",
+   "t": "HA Technologies helps business owners scope software, compare build versus buy and prepare requirements. For a focused enquiry, share the workflow you want to improve, the systems you already use and any ownership or access concerns. Ask to include an asset-control and handover checklist in the requirements discussion before deciding what to commission."
+  }
+ ],
+ "sources": [
+  "Software development from HA Technologies — HA Technologies"
+ ],
+ "related": [
+  "Software development"
+ ]
+}

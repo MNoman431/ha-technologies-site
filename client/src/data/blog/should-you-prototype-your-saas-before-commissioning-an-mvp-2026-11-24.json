@@ -1,0 +1,120 @@
+{
+ "slug": "should-you-prototype-your-saas-before-commissioning-an-mvp-2026-11-24",
+ "title": "Should You Prototype Your SaaS Before Commissioning an MVP?",
+ "date": "2026-11-24",
+ "category": "Tech news",
+ "excerpt": "Decide when a SaaS prototype is worth funding, what it should test, and how to turn validated workflows into a focused MVP development brief.",
+ "metaTitle": "Should You Prototype Your SaaS Before Commissioning an MVP? | HA Technologies",
+ "body": [
+  {
+   "k": "h2",
+   "t": "Direct answer: prototype when the workflow is still uncertain"
+  },
+  {
+   "k": "p",
+   "t": "Prototype your SaaS before commissioning an MVP if you still need to learn how customers will complete the core task. If the workflow is already understood but a critical integration remains uncertain, a small technical investigation may be more useful. If both are sufficiently clear, move towards a tightly scoped MVP rather than paying for another demonstration."
+  },
+  {
+   "k": "p",
+   "t": "The distinction matters for owners in Pakistan and internationally: a prototype explores an idea, while an MVP lets users complete a limited but real job. Funding the wrong one can produce an attractive presentation without resolving the question that determines whether development should proceed."
+  },
+  {
+   "k": "p",
+   "t": "The guidance below applies the supplied HA Technologies SaaS development brief: MVP prioritisation, validation and sensible product planning. It is practical buying advice, not a report of customer results or current market developments."
+  },
+  {
+   "k": "h2",
+   "t": "Choose the test that matches the risk"
+  },
+  {
+   "k": "p",
+   "t": "Start by naming the biggest uncertainty. Can customers understand the proposed workflow? Can your software connect to a necessary external system? Will someone commit to using or paying for the service? These are different questions and should not be bundled into a vague instruction to “validate the idea.”"
+  },
+  {
+   "k": "p",
+   "t": "A clickable prototype can help test navigation, terminology and task sequence. For example, a proposed booking service could show how an operator creates an appointment, changes it and handles a cancellation. Observing those tasks can expose missing steps before they become development requirements."
+  },
+  {
+   "k": "p",
+   "t": "A technical investigation is more appropriate when feasibility depends on an integration, data format or processing constraint. Ask for a documented finding and its limits, not merely a successful demonstration under ideal conditions."
+  },
+  {
+   "k": "p",
+   "t": "Neither test establishes willingness to pay. Commercial validation requires a separate conversation about the buyer’s existing alternative, purchasing authority and conditions for adoption. A working MVP can then test real use, but its scope should reflect what these earlier activities actually establish."
+  },
+  {
+   "k": "h2",
+   "t": "Use this checklist before approving a prototype"
+  },
+  {
+   "k": "p",
+   "t": "1. Write one decision question. For example: “Can an office manager assign and reschedule appointments without contacting support?” Avoid broad objectives such as “make the platform intuitive.”"
+  },
+  {
+   "k": "p",
+   "t": "2. Select participants who perform or purchase the relevant work. Include the person responsible for approval when the buyer and daily user are different people."
+  },
+  {
+   "k": "p",
+   "t": "3. Define a realistic task and starting information. Ask participants to attempt the task rather than simply comment on screens. Avoid explaining every click, since that can hide confusing design."
+  },
+  {
+   "k": "p",
+   "t": "4. Set boundaries in the brief. Specify the workflow, screens, revisions and deliverables. State whether the prototype is disposable and whether any underlying code is intended for later use."
+  },
+  {
+   "k": "p",
+   "t": "5. Agree how findings will be recorded. Capture completion difficulties, workarounds, unanswered questions and objections. Keep observations separate from the team’s interpretation."
+  },
+  {
+   "k": "p",
+   "t": "6. Define the next decision in advance: revise the workflow, investigate feasibility, commission the MVP or stop. Without that decision, prototype work can become an open-ended design exercise."
+  },
+  {
+   "k": "h2",
+   "t": "Turn findings into an MVP development brief"
+  },
+  {
+   "k": "p",
+   "t": "Prioritise a complete core journey, not a collection of popular screens. For the booking example, creating an appointment is incomplete if users cannot correct an error or see whether a change was saved. Include the minimum supporting behaviour needed to make the chosen task usable."
+  },
+  {
+   "k": "p",
+   "t": "For every proposed feature, record the user problem, evidence supporting it, acceptance criteria and dependencies. Label assumptions explicitly. A participant requesting a dashboard is a useful observation, but it does not automatically establish which information belongs on that dashboard."
+  },
+  {
+   "k": "p",
+   "t": "Separate product scope from operational readiness. A prototype need not implement production controls, but an MVP handling real accounts or business records needs appropriate access rules, data handling and recovery arrangements. Agree these requirements before using the prototype as the basis for a development estimate."
+  },
+  {
+   "k": "h2",
+   "t": "Avoid these purchasing pitfalls"
+  },
+  {
+   "k": "p",
+   "t": "Do not mistake positive feedback for a buying commitment. “Looks useful” is weaker evidence than a concrete discussion about a pilot, approval process or purchasing constraints. Equally, do not treat a small test as proof that every customer segment has the same needs."
+  },
+  {
+   "k": "p",
+   "t": "Do not assume prototype code will reduce the MVP cost. It may have been built for speed rather than maintainability. Ask the development provider what can be reused, what must be rebuilt and why."
+  },
+  {
+   "k": "p",
+   "t": "Avoid requesting a fixed implementation scope while core decisions remain unresolved. Instead, commission a bounded discovery or validation deliverable, then use its findings to define the build. If enough evidence already exists, skip redundant discovery and document that evidence in the brief."
+  },
+  {
+   "k": "h2",
+   "t": "Next step: scope the decision before the build"
+  },
+  {
+   "k": "p",
+   "t": "For a scoped SaaS enquiry with HA Technologies, share the intended user, the core task, any existing validation and your biggest unresolved question. Ask to clarify whether the next useful step is a workflow prototype, a technical investigation or an MVP plan. The aim is a defined decision and deliverable, not a commitment to the whole product upfront."
+  }
+ ],
+ "sources": [
+  "SaaS development from HA Technologies — HA Technologies"
+ ],
+ "related": [
+  "SaaS development"
+ ]
+}

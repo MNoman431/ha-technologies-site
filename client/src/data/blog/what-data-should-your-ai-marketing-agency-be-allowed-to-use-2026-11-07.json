@@ -1,0 +1,108 @@
+{
+ "slug": "what-data-should-your-ai-marketing-agency-be-allowed-to-use-2026-11-07",
+ "title": "What Data Should Your AI Marketing Agency Be Allowed to Use?",
+ "date": "2026-11-07",
+ "category": "Tech news",
+ "excerpt": "Set clear data boundaries, human approvals and pilot criteria before giving an AI marketing agency access to your customer information.",
+ "metaTitle": "What Data Should Your AI Marketing Agency Be Allowed to Use? | HA Technologies",
+ "body": [
+  {
+   "k": "h2",
+   "t": "Start with the least data needed"
+  },
+  {
+   "k": "p",
+   "t": "An AI marketing agency should receive only the information needed for an agreed workflow, not unrestricted access to your customer database. Start with approved product information, brand guidelines and aggregated campaign results. Add customer-level data only when its purpose, permissions, safeguards and deletion arrangements are clear."
+  },
+  {
+   "k": "p",
+   "t": "For owners in Pakistan and businesses serving international customers, this is a practical buying decision. The right question is not whether an agency uses AI, but whether it can explain what enters each tool, who checks the output and what happens if something goes wrong."
+  },
+  {
+   "k": "h2",
+   "t": "Reported context: access deserves scrutiny"
+  },
+  {
+   "k": "p",
+   "t": "An Ars Technica headline supplied for today’s briefing reports that Chainalysis said attackers stole credentials and tokens affecting all its customers. The accompanying summary says the company described an attack involving several methods, including AI agents. This is not evidence that ordinary AI marketing tools caused that incident."
+  },
+  {
+   "k": "p",
+   "t": "The practical implication is narrower: credentials and connected-account permissions deserve scrutiny alongside the content uploaded to a tool. The recommendations below are general operating advice, not findings from that incident. The supplied Pakistan headlines do not directly establish a change in AI marketing requirements, so there is no basis here to claim a new local rule."
+  },
+  {
+   "k": "h2",
+   "t": "Define one controlled workflow"
+  },
+  {
+   "k": "p",
+   "t": "Consider an AI-assisted email campaign. Your team supplies an approved offer, product facts, audience descriptions and previous campaign totals. AI helps draft subject lines and message variations. A marketer edits for clarity and brand voice; your designated approver checks prices, availability, claims and the intended audience."
+  },
+  {
+   "k": "p",
+   "t": "Keep recipient addresses inside the authorised email platform rather than copying them into a separate drafting tool. Sending should remain a distinct, approved step. After launch, use aggregated delivery, click and qualified-enquiry results to inform the next draft, recognising that engagement alone does not prove commercial value."
+  },
+  {
+   "k": "p",
+   "t": "For Urdu, English or other language variants, require review by someone competent in the language and familiar with the audience. A fluent-looking translation can still misstate an offer or use an unsuitable tone. AI assistance does not remove the need for local judgement."
+  },
+  {
+   "k": "h2",
+   "t": "A checklist before you grant access"
+  },
+  {
+   "k": "p",
+   "t": "1. Map the data: list each input, its business purpose, the tool receiving it and the people who can view it. Include prompts, uploaded files, generated outputs and logs."
+  },
+  {
+   "k": "p",
+   "t": "2. Minimise customer information: use aggregated or genuinely anonymised material where possible. Removing names alone may not prevent identification if messages contain phone numbers, order details or distinctive circumstances."
+  },
+  {
+   "k": "p",
+   "t": "3. Check provider terms and settings: establish whether inputs may be used for model training, how long information is retained, where it is processed and how deletion works. Do not assume every plan has the same protections."
+  },
+  {
+   "k": "p",
+   "t": "4. Limit permissions: use named accounts, multifactor authentication and the narrowest available access. Prefer read-only reporting access when editing or publishing is unnecessary. Keep passwords and access tokens out of prompts."
+  },
+  {
+   "k": "p",
+   "t": "5. Assign approval and incident owners: document who checks factual claims, who authorises publication and who can disconnect an integration. Agree how suspected exposure will be reported and handled."
+  },
+  {
+   "k": "p",
+   "t": "6. Confirm applicable obligations: check customer permissions, contracts and relevant privacy requirements before sharing personal information, particularly across borders. Seek qualified advice where obligations are unclear."
+  },
+  {
+   "k": "h2",
+   "t": "Pitfalls and decision criteria"
+  },
+  {
+   "k": "p",
+   "t": "Watch for proposals that request full CRM access before defining a task, promise unattended publishing from day one or describe data as safe without explaining retention and access. Another pitfall is uploading raw customer conversations for convenience when a reviewed summary would answer the same marketing question."
+  },
+  {
+   "k": "p",
+   "t": "Approve a limited pilot when the agency can work from controlled inputs, name a human reviewer and separate drafting from publishing. Delay broader integration if permissions, provider terms or deletion arrangements remain unresolved. Decline a workflow that requires sharing information you are not authorised to disclose."
+  },
+  {
+   "k": "p",
+   "t": "Judge the pilot on total effort, including review and corrections, factual accuracy, approval turnaround and a relevant business outcome such as qualified enquiries. Set these criteria before launch. Faster draft production alone is not enough to justify ongoing spending."
+  },
+  {
+   "k": "h2",
+   "t": "A low-pressure next step"
+  },
+  {
+   "k": "p",
+   "t": "For a scoped enquiry with HA Technologies, share one marketing workflow, your target audience, current tools and the result you want to improve. Use a sanitised example rather than customer records. Ask for a proposed data boundary, review process and pilot evaluation plan before deciding whether wider access is warranted."
+  }
+ ],
+ "sources": [
+  "Chainalysis says hackers stole credentials and tokens for all of its customers — arstechnica.com"
+ ],
+ "related": [
+  "AI marketing"
+ ]
+}

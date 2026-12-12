@@ -1,0 +1,124 @@
+{
+ "slug": "what-should-you-resolve-before-asking-for-software-quotes-2026-11-29",
+ "title": "What Should You Resolve Before Asking for Software Quotes?",
+ "date": "2026-11-29",
+ "category": "Tech news",
+ "excerpt": "Prepare a clear software brief so you can compare proposals, separate essentials from extras and decide whether custom development is justified.",
+ "metaTitle": "What Should You Resolve Before Asking for Software Quotes? | HA Technologies",
+ "body": [
+  {
+   "k": "h2",
+   "t": "Get agreement on the problem before pricing the solution"
+  },
+  {
+   "k": "p",
+   "t": "Before asking for software development quotes, agree on the business problem, the smallest useful scope and the constraints a supplier must work within. You do not need a complete technical specification. You do need enough clarity that suppliers are pricing broadly the same outcome rather than making different assumptions."
+  },
+  {
+   "k": "p",
+   "t": "This applies whether you run a business in Pakistan or commission software for teams across countries. A request such as “we need a customer portal” leaves important questions unanswered: which customers, what can they do, which records can they see, and what happens when a request cannot be completed?"
+  },
+  {
+   "k": "p",
+   "t": "The guidance below is a practical procurement framework, not a claim about current market conditions. HA Technologies’ supplied software development brief covers helping business owners scope software, compare build versus buy and prepare requirements."
+  },
+  {
+   "k": "h2",
+   "t": "Describe one workflow in business terms"
+  },
+  {
+   "k": "p",
+   "t": "Start with a recurring task that creates a meaningful operational problem. Describe who starts it, what information they provide, who acts next and what a successful outcome looks like. Explain the present difficulty without assuming that a new application is necessarily the answer."
+  },
+  {
+   "k": "p",
+   "t": "For example, a hypothetical distributor might need customers to submit repeat orders without staff re-entering every item. The core requirement is not simply an ordering screen. It includes identifying the customer, checking available products, applying the appropriate price and passing the order to whoever fulfils it."
+  },
+  {
+   "k": "p",
+   "t": "Keep desired outcomes separate from proposed features. “Reduce duplicate order entry” is an outcome. “Add a mobile app” is one possible solution. That distinction gives suppliers room to suggest a suitable existing product, an integration or a smaller custom component."
+  },
+  {
+   "k": "h2",
+   "t": "Prepare this checklist before requesting proposals"
+  },
+  {
+   "k": "p",
+   "t": "1. Business outcome: State the problem, who it affects and how you will judge improvement. If you have not measured the current process, say so rather than inventing a target."
+  },
+  {
+   "k": "p",
+   "t": "2. Users and permissions: Identify each user group and the actions it may take. Include staff, managers, customers and external partners where relevant. Flag records that must not be visible across groups."
+  },
+  {
+   "k": "p",
+   "t": "3. First-release boundary: List essential workflows and explicitly exclude work that can wait. “Customer order submission, but not supplier purchasing” is more useful than “a complete business platform.”"
+  },
+  {
+   "k": "p",
+   "t": "4. Data and connections: Name the systems the software must exchange information with. Explain where records currently live, who owns them and whether sample data or integration documentation is available."
+  },
+  {
+   "k": "p",
+   "t": "5. Operating constraints: Record relevant languages, currencies, working locations, device needs and connectivity limitations. For cross-border operations, identify any contractual or legal requirements needing specialist review rather than assuming one arrangement fits every country."
+  },
+  {
+   "k": "p",
+   "t": "6. Delivery responsibilities: Clarify who supplies content, checks migrated records, tests workflows, approves decisions and trains users. State any genuine deadline and explain what makes it necessary."
+  },
+  {
+   "k": "p",
+   "t": "7. Commercial assumptions: Ask proposals to distinguish implementation, subscriptions, third-party services, support and ongoing maintenance. Identify a budget boundary if you have one, while leaving suppliers space to explain trade-offs."
+  },
+  {
+   "k": "h2",
+   "t": "Use the brief to test whether custom development is justified"
+  },
+  {
+   "k": "p",
+   "t": "Buying an existing product deserves serious consideration when it handles your essential workflow through ordinary configuration and its operating terms are acceptable. Compare it against your real requirements, not a feature list alone. Ask for a demonstration using a representative scenario."
+  },
+  {
+   "k": "p",
+   "t": "Custom development becomes a stronger candidate when a necessary workflow cannot reasonably be supported by available products, or when adapting the business to a product would undermine an important operational advantage. That still needs validation. An unfamiliar process is not automatically a unique one."
+  },
+  {
+   "k": "p",
+   "t": "A combined approach may also fit: retain a suitable system and commission only the missing connection or workflow. Assess each option against workflow fit, data access, integration feasibility, ongoing responsibilities and the ability to leave or replace the solution. Development cost alone is not a sufficient decision criterion."
+  },
+  {
+   "k": "h2",
+   "t": "Compare assumptions, not just headline totals"
+  },
+  {
+   "k": "p",
+   "t": "Ask suppliers to return their understanding of the scope, exclusions, dependencies and unresolved questions alongside the quote. A proposal that includes data cleanup and user training is not directly comparable with one that excludes both."
+  },
+  {
+   "k": "p",
+   "t": "Avoid treating every stakeholder request as essential, hiding uncertainties to obtain a firm price, or accepting a vague promise that integrations will be straightforward. These choices can leave significant work outside the agreed scope."
+  },
+  {
+   "k": "p",
+   "t": "If a critical uncertainty remains, such as whether an existing system allows the required data exchange, consider a bounded investigation before commissioning the full build. Define the question it must answer and the deliverable you expect. This is a decision step, not a commitment to proceed with development."
+  },
+  {
+   "k": "h2",
+   "t": "Take a small, scoped next step"
+  },
+  {
+   "k": "p",
+   "t": "Prepare a short brief covering one workflow, its users, the systems involved and your main unknowns. Review it with the person who performs the work as well as the person approving the expenditure."
+  },
+  {
+   "k": "p",
+   "t": "If you want help making that brief usable, enquire with HA Technologies about scoping software requirements and comparing build-versus-buy options. Share what you know and what remains uncertain, and ask to agree the scope of that initial exercise before considering a larger commitment."
+  }
+ ],
+ "sources": [
+  "Software development from HA Technologies — HA Technologies"
+ ],
+ "related": [
+  "Software development"
+ ]
+}

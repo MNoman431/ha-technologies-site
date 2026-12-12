@@ -1,0 +1,132 @@
+{
+ "slug": "should-you-fix-your-processes-before-choosing-an-erp-2026-11-25",
+ "title": "Should You Fix Your Processes Before Choosing an ERP?",
+ "date": "2026-11-25",
+ "category": "Tech news",
+ "excerpt": "Learn which processes to clarify before ERP selection, what can wait, and how to scope mapping, migration and implementation readiness.",
+ "metaTitle": "Should You Fix Your Processes Before Choosing an ERP? | HA Technologies",
+ "body": [
+  {
+   "k": "h2",
+   "t": "The direct answer: clarify first, but do not redesign everything"
+  },
+  {
+   "k": "p",
+   "t": "Before choosing an ERP, clarify how your essential business processes work, where they break down and who owns them. You do not need to perfect every workflow before evaluating software. You do need enough clarity to distinguish a genuine business requirement from a workaround that exists only because of your current tools."
+  },
+  {
+   "k": "p",
+   "t": "For owners in Pakistan and internationally, the practical implication is straightforward: unclear processes make ERP proposals harder to compare. One provider may assume standard workflows, while another includes extensive customisation. Both may appear to answer the same brief while describing very different projects."
+  },
+  {
+   "k": "p",
+   "t": "HA Technologies’ supplied ERP service brief covers process mapping, ERP selection, data migration and implementation readiness. The guidance below explains how buyers can connect those activities into a manageable decision. It is practical advice, not a report of customer results or current events."
+  },
+  {
+   "k": "h2",
+   "t": "Map one complete business journey before listing features"
+  },
+  {
+   "k": "p",
+   "t": "Start with a journey that matters to daily operations, such as a customer order moving through stock allocation, delivery, invoicing and payment. Record what triggers each step, which role performs it, what information is needed and how the next person knows the work is ready."
+  },
+  {
+   "k": "p",
+   "t": "Include exceptions, not just the ideal path. What happens when stock is unavailable, a customer changes an order or a delivered item is returned? A map that ignores these situations can make almost any ERP demonstration look convincing."
+  },
+  {
+   "k": "p",
+   "t": "Separate each step into three categories: necessary business control, useful operating choice or avoidable workaround. For example, checking a customer's credit position may be necessary, while entering the same customer details into multiple spreadsheets may not be. Preserve the business purpose without automatically preserving the old method."
+  },
+  {
+   "k": "h2",
+   "t": "Fix ambiguity now; leave software-dependent choices open"
+  },
+  {
+   "k": "p",
+   "t": "Resolve questions that software cannot answer on your behalf. These include who owns a customer record, what counts as a completed delivery, how stock discrepancies are handled and which team resolves conflicting information. If departments disagree about these definitions, selecting a platform will not settle the disagreement."
+  },
+  {
+   "k": "p",
+   "t": "Leave interface layouts, routine screen sequences and other system-dependent details open until you understand the shortlisted products. Trying to design every click beforehand can push you toward unnecessary customisation."
+  },
+  {
+   "k": "p",
+   "t": "Use this decision rule: settle a question before selection if it affects financial control, essential operations, data ownership or the boundaries of the project. Explore it during evaluation if several standard software approaches could meet the same business need."
+  },
+  {
+   "k": "h2",
+   "t": "Turn the process map into ERP selection evidence"
+  },
+  {
+   "k": "p",
+   "t": "Instead of asking vendors whether they support sales, purchasing or inventory, ask them to demonstrate your mapped scenarios. Give each shortlisted provider the same starting information, exception and expected outcome. Ask where standard functionality ends and configuration, integration or custom development begins."
+  },
+  {
+   "k": "p",
+   "t": "Compare proposals against observable requirements. Can staff complete the workflow? Can a supervisor trace what happened? Does information move between teams without uncontrolled re-entry? What remains outside the ERP? Request written assumptions and exclusions so that a polished demonstration does not become a substitute for scope."
+  },
+  {
+   "k": "p",
+   "t": "For operations spanning countries or legal entities, list the applicable currencies, reporting needs and local compliance requirements explicitly. Have the relevant finance or legal advisers validate those requirements rather than assuming that a general product claim establishes suitability."
+  },
+  {
+   "k": "h2",
+   "t": "A practical checklist linking migration and readiness"
+  },
+  {
+   "k": "p",
+   "t": "Process ownership: name a business owner for each critical workflow and give that person responsibility for resolving open questions."
+  },
+  {
+   "k": "p",
+   "t": "Selection criteria: divide requirements into essential, useful and deferrable. Tie every essential requirement to an operating need or control."
+  },
+  {
+   "k": "p",
+   "t": "Data preparation: identify the source of each important record, assign responsibility for cleanup and agree how duplicates or conflicting values will be resolved."
+  },
+  {
+   "k": "p",
+   "t": "Migration testing: define how trial imports will be checked. Depending on scope, checks might include record completeness, opening balances, stock quantities and links between related records."
+  },
+  {
+   "k": "p",
+   "t": "User testing: have actual users rehearse complete tasks and realistic exceptions, not merely confirm that screens open."
+  },
+  {
+   "k": "p",
+   "t": "Implementation readiness: agree training responsibilities, cutover activities, support contacts and a contingency plan. Set acceptance criteria before deciding whether the business is ready to switch."
+  },
+  {
+   "k": "h2",
+   "t": "Pitfalls that should change your buying decision"
+  },
+  {
+   "k": "p",
+   "t": "Be cautious if a proposal promises to reproduce every existing workflow without questioning it. That can carry unnecessary complexity into the new system. Equally, do not accept a demand to change an important control simply because a demonstration cannot accommodate it. Ask for alternatives and their implications."
+  },
+  {
+   "k": "p",
+   "t": "Another pitfall is treating migration as a final upload. Process definitions influence data requirements: if teams disagree about product codes or order status, those disagreements need resolution before meaningful testing."
+  },
+  {
+   "k": "p",
+   "t": "Proceed to selection when critical workflows, ownership and essential requirements are clear enough to test. Choose a bounded discovery exercise first if those foundations are disputed. Consider deferring implementation if key staff cannot participate or important data cannot yet be checked."
+  },
+  {
+   "k": "h2",
+   "t": "Next step: scope the unanswered questions"
+  },
+  {
+   "k": "p",
+   "t": "For a scoped ERP enquiry to HA Technologies, share one critical workflow, the systems currently involved, known data issues and the decisions you need help making. Ask for a proposed scope covering process mapping, selection criteria, migration preparation and readiness checks. This gives you a concrete basis for discussing professional support without committing to a full implementation upfront."
+  }
+ ],
+ "sources": [
+  "ERP services from HA Technologies — HA Technologies"
+ ],
+ "related": [
+  "ERP services"
+ ]
+}

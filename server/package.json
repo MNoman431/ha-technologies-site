@@ -1,0 +1,30 @@
+{
+  "name": "ha-technologies-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Express API for the HA Technologies site (auth now; services/projects/inquiries next).",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "test:smoke": "node --env-file-if-exists=.env scripts/smoke.mjs",
+    "build:kb": "node scripts/build-knowledge.mjs",
+    "test:chat": "node --env-file-if-exists=.env scripts/chat-eval.mjs"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^7.0.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}

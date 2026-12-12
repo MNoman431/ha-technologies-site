@@ -1,0 +1,100 @@
+{
+ "slug": "which-google-ads-conversions-should-your-business-count-2026-11-16",
+ "title": "Which Google Ads Conversions Should Your Business Count?",
+ "date": "2026-11-16",
+ "category": "Tech news",
+ "excerpt": "Separate clicks from qualified enquiries, prepare trustworthy landing pages and agree on measurement before paying for Google Ads traffic.",
+ "metaTitle": "Which Google Ads Conversions Should Your Business Count? | HA Technologies",
+ "body": [
+  {
+   "k": "h2",
+   "t": "Count business progress, not every interaction"
+  },
+  {
+   "k": "p",
+   "t": "For a professional services business, the main Google Ads conversion should represent a meaningful enquiry, not simply a page visit or contact-button click. Start with a successfully submitted enquiry or a verified inbound call, then connect those records to sales qualification wherever feasible. Keep smaller interactions visible without treating them as equally valuable outcomes."
+  },
+  {
+   "k": "p",
+   "t": "This distinction matters when commissioning Google Ads services from HA Technologies or another provider. If a campaign is evaluated mainly on easy-to-generate actions, its reports can look encouraging while your sales team receives little useful work. Agree on what counts before choosing bidding settings, building dashboards or approving launch."
+  },
+  {
+   "k": "h2",
+   "t": "Relevant Pakistan context: make your identity verifiable"
+  },
+  {
+   "k": "p",
+   "t": "Reported context: TechJuice reports that NCCIA shut down two call centres in Islamabad and Rawalpindi alleged to be involved in international cyber fraud and online blackmail. These are reported allegations, not evidence about legitimate advertisers or their campaign performance."
+  },
+  {
+   "k": "p",
+   "t": "Practical implication: a service business asking strangers to submit contact details should make its identity and purpose easy to verify. That recommendation is general business advice, not a claim that this report changed Google Ads rules or customer behaviour. For Pakistani businesses serving local or international buyers, a clear company identity, working contact channels and an explanation of how enquiries are handled belong on the landing-page checklist."
+  },
+  {
+   "k": "h2",
+   "t": "Create a conversion ladder before building campaigns"
+  },
+  {
+   "k": "p",
+   "t": "Separate three levels of activity. First, diagnostic interactions include viewing a service page, clicking a phone number or opening WhatsApp. Second, enquiries include a completed form or an actual incoming conversation. Third, qualified opportunities meet your agreed service, location and commercial-fit criteria. A WhatsApp click alone does not prove that someone sent a message."
+  },
+  {
+   "k": "p",
+   "t": "Choose primary conversion actions deliberately because they can influence automated bidding. Keep useful diagnostic actions secondary rather than allowing every interaction to become an optimisation target. Ask the provider to explain exactly which actions each campaign will optimise towards."
+  },
+  {
+   "k": "p",
+   "t": "Define qualification with sales, not just marketing. For example, an enquiry might qualify when the requested work is within scope, the buyer is in a supported market and there is a credible purchasing timeline. This is an illustrative definition, not a universal benchmark. Record rejection reasons such as spam, recruitment requests, unsupported locations or unsuitable projects."
+  },
+  {
+   "k": "h2",
+   "t": "Use this pre-launch checklist"
+  },
+  {
+   "k": "p",
+   "t": "Offer and targeting: identify the service being advertised, intended buyer, supported locations and exclusions. Confirm that your team can deliver the advertised work and respond during the hours relevant to each market."
+  },
+  {
+   "k": "p",
+   "t": "Landing page: match the ad’s promise with a specific service explanation and one clear next action. Test mobile usability, form completion and confirmation messages. Explain service boundaries and request only information needed to assess the enquiry. Do not use invented testimonials or unsupported credentials."
+  },
+  {
+   "k": "p",
+   "t": "Measurement: test each conversion from start to finish. Check that failed submissions do not register as successful enquiries and that refreshing a confirmation page does not create duplicate results. Review consent requirements and avoid placing personal information in URLs or analytics event fields."
+  },
+  {
+   "k": "p",
+   "t": "Lead handling: assign an owner, response expectations and a consistent qualification process. Preserve campaign attribution where permitted and feasible. If qualified outcomes will be sent back to Google Ads, scope the integration, permissions, consent and data handling before launch."
+  },
+  {
+   "k": "h2",
+   "t": "Decide whether to launch, repair or expand"
+  },
+  {
+   "k": "p",
+   "t": "Launch a limited campaign when the offer is clear, the enquiry path works, measurement has been tested and someone owns follow-up. Fix the foundations first when forms fail, tracking double-counts actions or nobody can distinguish genuine enquiries from spam."
+  },
+  {
+   "k": "p",
+   "t": "Expand only after reviewing qualification and commercial outcomes alongside spend. Cost per qualified enquiry is generally more decision-useful than cost per button click, but it still does not prove profitability. Sales cycles, close rates and delivery margins matter. Where volumes are low, avoid treating a small sample as a stable performance pattern."
+  },
+  {
+   "k": "p",
+   "t": "Common pitfalls include counting one prospect repeatedly across calls and forms, optimising for cheap but irrelevant enquiries, and rejecting campaigns before sales has completed follow-up. Conversely, do not excuse poor targeting indefinitely by blaming the sales process. Review both with shared records."
+  },
+  {
+   "k": "h2",
+   "t": "A scoped next step"
+  },
+  {
+   "k": "p",
+   "t": "Ask HA Technologies to scope a Google Ads conversion-readiness review around one service, one target market and one landing page. Share your current enquiry process, tracking setup and definition of a suitable client. Request a clear list of measurement gaps, page changes, responsibilities and launch conditions before committing to ongoing campaign management."
+  }
+ ],
+ "sources": [
+  "154 Arrested as NCCIA Busts Two Illegal Call Centres in Twin Cities — techjuice.pk"
+ ],
+ "related": [
+  "Google Ads services"
+ ]
+}

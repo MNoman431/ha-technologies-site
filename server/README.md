@@ -1,0 +1,60 @@
+# HA Technologies API
+
+Express backend. Today: authentication. Next: `GET /api/services`, `GET /api/projects`, `POST /api/inquiries` (same PostgreSQL database).
+
+## Setup
+1. Create a free project at [neon.tech](https://neon.tech) → **Connect** → copy the connection string (the pooled one).
+2. ```
+   cd server
+   npm install
+   cp .env.example .env     # then paste DATABASE_URL (and optionally JWT_SECRET)
+   npm run dev              # http://localhost:5000/api/health
+   ```
+3. On start the server connects, creates the `users` table if it doesn't exist and records the migration — nothing to run by hand, and restarting is safe. If `DATABASE_URL` is missing or wrong it exits with a clear message instead of starting half-working.
+
+TLS to Neon is on by default (certificate verified). For a local non-TLS Postgres use a `localhost` URL or `DATABASE_SSL=false`.
+
+The React app (`cd client && npm run dev`) proxies `/api` to port 5000 (see `client/vite.config.js`).
+
+## Auth endpoints
+| Method | Path | Body | Notes |
+|---|---|---|---|
+| POST | `/api/auth/signup` | `name, email, password` | 201 + `{ token, user }`; 409 if the email exists |
+| POST | `/api/auth/login` | `email, password` | 200 + `{ token, user }`; 401 on bad credentials |
+| GET | `/api/auth/me` | — (`Authorization: Bearer <token>`) | current user |
+| POST | `/api/auth/forgot-password` | `email` | always the same reply; emails a link (or logs it in dev) |
+| POST | `/api/auth/reset-password` | `token, password` | single use, expires; revokes older sessions |
+| GET | `/api/health` | — | liveness + database check (503 if the database is unreachable) |
+
+Passwords: 8+ chars with a letter and a number, bcrypt (12 rounds). Reset tokens are random, stored hashed, valid `RESET_TOKEN_TTL_MINUTES`.
+**Development reset flow:** with no `SMTP_HOST`, the reset link is printed in the server log and returned as `devResetLink` (never in production).
+
+## Structure
+```
+src/
+  server.js, app.js     bootstrap, middleware stack
+  config/env.js         env parsing + safety checks
+  routes/               route tables (index.js mounts /api)
+  controllers/          request handlers
+  middleware/           auth, rate limits, error handling
+  db/                   pg pool, migration runner, migrations/*.sql
+  models/user.model.js  user queries (PostgreSQL, parameterised)
+  services/             password, token, mail
+  utils/                validators, AppError
+```
+
+## Database
+`src/db/migrations/*.sql` run in filename order and are tracked in `schema_migrations`. To change the schema add `002_something.sql`; never edit an applied file.
+
+Table `users`: `id uuid`, `name`, `email` (lowercase, unique index → duplicates return 409 even under concurrent signups), `password_hash`, `token_version` (bumped on password reset; revokes old JWTs), `reset_token_hash` / `reset_token_expires` (only the SHA-256 of the emailed token is stored; redeeming it is a single atomic `UPDATE`, so it works once), `created_at`, `updated_at`.
+
+## Tests
+`npm run test:smoke` runs the whole auth API against an in-memory PostgreSQL (PGlite) — no Neon account or network needed. It covers signup/login/me/forgot/reset, unique-constraint 409s, concurrent signups and concurrent reset redemptions, expiry, revocation, CORS, rate limits and a database outage (503).
+
+## Chatbot (RAG) — `POST /api/chat`
+Body `{ "message": "…", "history": [{ "role": "user|assistant", "content": "…" }] }` → `{ ok, answer, sources: [{ title, url }], mode }`.
+- **Knowledge base:** `npm run build:kb` chunks the site's own content (services, products, company pages, case studies, FAQs, blog) from `client/src/data` into `src/knowledge/kb.json` (~1,000 chunks). Re-run it after content changes.
+- **Retrieval:** in-memory BM25 over the chunks (title/section boosted, synonyms, blog posts down-weighted, max 2 chunks per page). Questions that don't match well are refused, and the LLM is never called for them.
+- **Answers:** with `GROQ_API_KEY` and/or `ANTHROPIC_API_KEY` set, an LLM writes the answer from the retrieved passages only (Groq is tried first, then Anthropic; `CHAT_PROVIDER` forces one). Without a key, or if every provider times out, errors or is rate-limited, the bot quotes the best-matching passages (`mode: "retrieval"`). `mode` is `llm` (with `provider` and `model`), `retrieval` or `no-answer`.
+- **Limits:** message ≤ 800 chars, history ≤ 8 turns, 15 requests/minute per IP.
+- **Checks:** `npm run test:chat` (retrieval and refusal, no network).
