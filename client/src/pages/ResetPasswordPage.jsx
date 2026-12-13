@@ -19,7 +19,7 @@ export default function ResetPasswordPage() {
     },
     onSubmit: async (v) => {
       adoptSession(await resetPassword({ token, password: v.password })) // the API signs you in with the new password
-      navigate('/account', { replace: true })
+      navigate('/', { replace: true })
     },
   })
 

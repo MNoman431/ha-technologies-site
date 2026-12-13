@@ -11,10 +11,10 @@ export default function RequireAuth({ children }) {
   return children
 }
 
-/** Keeps signed-in users away from /login and /signup. */
+/** Keeps signed-in users away from /login and /signup: they go to ?next if given, otherwise the landing page. */
 export function GuestOnly({ children }) {
   const { isAuthenticated, ready } = useAuth()
   const next = new URLSearchParams(useLocation().search).get('next')
-  if (ready && isAuthenticated) return <Navigate to={next?.startsWith('/') && !next.startsWith('//') ? next : '/account'} replace />
+  if (ready && isAuthenticated) return <Navigate to={next?.startsWith('/') && !next.startsWith('//') ? next : '/'} replace />
   return children
 }
