@@ -14,6 +14,31 @@ if (isProd && jwtSecret.length < 32) throw new Error('JWT_SECRET must be at leas
 const list = (v, fallback) => (v ? v.split(',').map((s) => s.trim()).filter(Boolean) : fallback)
 const int = (v, fallback) => (Number.isFinite(Number(v)) && v !== undefined && v !== '' ? Number(v) : fallback)
 
+function embeddingConfig() {
+  const geminiKey = process.env.GEMINI_API_KEY || ''
+  const openaiKey = process.env.OPENAI_API_KEY || ''
+  let provider = (process.env.EMBEDDING_PROVIDER || '').toLowerCase()
+  if (provider === 'fake' && isProd) provider = '' // test-only provider, never in production
+  if (!provider) provider = geminiKey ? 'gemini' : openaiKey ? 'openai' : ''
+  const defaults = { gemini: 'gemini-embedding-001', openai: 'text-embedding-3-small', fake: 'fake-hash-embedding' }
+  const table = process.env.KB_TABLE || 'kb_chunks'
+  if (!/^[a-z_][a-z0-9_]*$/.test(table)) throw new Error('KB_TABLE must be a plain lowercase identifier.')
+  const min = Number.parseFloat(process.env.VECTOR_MIN_SIMILARITY)
+  return {
+    provider,
+    key: provider === 'gemini' ? geminiKey : provider === 'openai' ? openaiKey : '',
+    model: process.env.EMBEDDING_MODEL || defaults[provider] || '',
+    dimensions: int(process.env.EMBEDDING_DIMENSIONS, 768),
+    timeoutMs: int(process.env.EMBEDDING_TIMEOUT_MS, 3000),
+    // Indexing only. Gemini's free tier allows ~100 embedded texts per minute, so default to 25 per request and ~90/min.
+    batchSize: int(process.env.EMBEDDING_BATCH_SIZE, provider === 'gemini' ? 25 : 64),
+    rpm: int(process.env.EMBEDDING_RPM, provider === 'gemini' ? 90 : 0), // 0 = no pacing (paid tiers)
+    hybrid: process.env.HYBRID_SEARCH !== 'off', // kill switch
+    minSimilarity: Number.isFinite(min) ? min : null, // null = vectors only re-rank; they never decide "answerable" until calibrated
+    table,
+  }
+}
+
 export const env = {
   isProd,
   port: int(process.env.PORT, 5000),
@@ -38,6 +63,8 @@ export const env = {
     timeoutMs: int(process.env.CHAT_TIMEOUT_MS, 20000),
     maxTokens: int(process.env.CHAT_MAX_TOKENS, 450),
   },
+  // Semantic search for the chatbot (pgvector). Optional: with no embedding key, or HYBRID_SEARCH=off, retrieval is BM25 only.
+  embedding: embeddingConfig(),
   smtp: {
     host: process.env.SMTP_HOST || '',
     port: int(process.env.SMTP_PORT, 587),

@@ -65,3 +65,11 @@ Two Vercel projects from the same repo:
 1. **API** — Root Directory **must be `server`** (not the repo root), Framework "Other". `src/app.js` default-exports a request handler and `api/index.js` re-exports it; a missing default export is what causes `Invalid export found in module …/src/app.js`. Env vars: `DATABASE_URL`, `JWT_SECRET` (required in production), `CLIENT_URL` (the client's https origin, no trailing slash), `GROQ_API_KEY` (optional), `NODE_ENV=production`. `api/index.js` + `vercel.json` do the rest.
 2. **Client** — Root Directory `client`, Framework "Vite". Env var: `VITE_API_URL=https://<api-project>.vercel.app/api`. `vercel.json` rewrites every path to `index.html` so deep links like `/services/` work.
 Deploy the API first, then set `VITE_API_URL`, deploy the client, then put the client URL into the API's `CLIENT_URL` and redeploy the API.
+
+## Hybrid search (pgvector) — optional
+Chat retrieval combines BM25 (keywords, in memory from `kb.json`) with cosine similarity over embeddings stored in Neon (`kb_chunks`, pgvector + HNSW), merged with Reciprocal Rank Fusion. Everything else (grounding prompt, `{ title, url }` sources, refusal reply, rate limit) is unchanged. If anything about semantic search fails — no key, API down, table missing, `HYBRID_SEARCH=off` — the bot silently uses BM25 only.
+1. Add `GEMINI_API_KEY` (or `OPENAI_API_KEY`) to `server/.env` and to the backend's Vercel env (query embeddings happen per chat message).
+2. `npm run db:vector` — enables pgvector, creates `kb_chunks` and its index. Idempotent; deliberately not part of the automatic start-up migrations.
+3. `npm run build:kb && npm run index:kb` — incremental: only new/changed chunks are embedded, removed chunks are deleted, nothing is duplicated (`-- --dry-run` previews, `-- --force` re-embeds all).
+4. `npm run calibrate:vectors` — compares BM25 vs hybrid on paraphrased questions and suggests `VECTOR_MIN_SIMILARITY`. Until that is set, vectors only improve ranking; BM25 alone decides whether a question is answerable.
+5. `npm run test:hybrid` — plumbing tests on a throw-away table (fake embedder, no key needed).

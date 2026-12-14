@@ -14,5 +14,9 @@ export function getIndex() {
   return index
 }
 
+/** chunk_key -> chunk, so vector hits (which only know the key) map back to the text in kb.json. */
+export const chunkByKey = () => (byKey ??= new Map(getIndex().chunks.map((c) => [c.key, c])))
+let byKey = null
+
 /** Test hook. */
-export const setIndex = (i) => { index = i }
+export const setIndex = (i) => { index = i; byKey = null }

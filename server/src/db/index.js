@@ -46,6 +46,22 @@ export function query(text, params) {
   return (pool ?? createPool()).query(text, params)
 }
 
+/** Runs fn(client) inside BEGIN/COMMIT on one connection; any throw rolls everything back. Used by the index script. */
+export async function withTransaction(fn) {
+  const client = await (pool ?? createPool()).connect()
+  try {
+    await client.query('BEGIN')
+    const result = await fn(client)
+    await client.query('COMMIT')
+    return result
+  } catch (err) {
+    await client.query('ROLLBACK').catch(() => {})
+    throw err
+  } finally {
+    client.release()
+  }
+}
+
 export async function closeDb() {
   if (pool) { await pool.end(); pool = null }
 }

@@ -1,7 +1,7 @@
 // Offline retrieval check for the chatbot (no network, no LLM): every in-scope question must retrieve a chunk
 // from the expected page, and every out-of-scope question must be refused.  Run: npm run test:chat
 import { env } from '../src/config/env.js'
-import { retrieve } from '../src/services/rag/retrieve.js'
+import { retrieveBm25 as retrieve } from '../src/services/rag/retrieve.js'
 import { answer, NO_ANSWER } from '../src/services/chat.service.js'
 
 const inScope = [
@@ -35,6 +35,7 @@ const f = retrieve('how long does it take?', { previous: 'Do you do penetration 
 check(f.hits.some((h) => h.chunk.url === '/penetration-testing/'), 'follow-up uses previous question for context')
 
 // Without an API key the service still answers from the content, with sources, and refuses off-topic questions.
+env.embedding.provider = '' // this suite is BM25-only and offline
 env.chat.groqKey = env.chat.apiKey = '' // this suite never calls a real LLM, even when .env has keys
 const a = await answer('Do you build mobile apps?')
 check(a.mode === 'retrieval' && a.sources.length > 0 && a.answer.length > 40, `answer() mode=${a.mode}`)

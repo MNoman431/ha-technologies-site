@@ -9,7 +9,11 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "test:smoke": "node --env-file-if-exists=.env scripts/smoke.mjs",
     "build:kb": "node scripts/build-knowledge.mjs",
-    "test:chat": "node --env-file-if-exists=.env scripts/chat-eval.mjs"
+    "test:chat": "node --env-file-if-exists=.env scripts/chat-eval.mjs",
+    "db:vector": "node --env-file-if-exists=.env scripts/db-vector.mjs",
+    "index:kb": "node --env-file-if-exists=.env scripts/index-knowledge.mjs",
+    "test:hybrid": "node --env-file-if-exists=.env scripts/hybrid-eval.mjs",
+    "calibrate:vectors": "node --env-file-if-exists=.env scripts/calibrate-vectors.mjs"
   },
   "engines": {
     "node": ">=20.6"

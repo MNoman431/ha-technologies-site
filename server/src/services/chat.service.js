@@ -43,7 +43,7 @@ function extractiveAnswer(hits) {
  */
 export async function answer(question, history = []) {
   const previousUser = [...history].reverse().find((m) => m.role === 'user')?.content ?? ''
-  const { hits, confident } = retrieve(question, { previous: previousUser })
+  const { hits, confident, search } = await retrieve(question, { previous: previousUser })
 
   if (!confident) return { answer: NO_ANSWER, sources: [], mode: 'no-answer' }
 
@@ -56,14 +56,14 @@ export async function answer(question, history = []) {
       // Anthropic requires the first message to be from the user.
       while (messages[0].role !== 'user') messages.shift()
       const { text, provider, model } = await generate({ system: SYSTEM, messages })
-      return { answer: text, sources: sourcesOf(hits), mode: 'llm', provider, model }
+      return { answer: text, sources: sourcesOf(hits), mode: 'llm', provider, model, search }
     } catch (err) {
       if (!(err instanceof LlmError)) throw err
       // Every provider failed: degrade gracefully, the visitor still gets an answer straight from the site content.
       console.error(`[chat] LLM unavailable (${err.kind}); answering from retrieval`)
     }
   }
-  return { answer: extractiveAnswer(hits), sources: sourcesOf(hits), mode: 'retrieval' }
+  return { answer: extractiveAnswer(hits), sources: sourcesOf(hits), mode: 'retrieval', search }
 }
 
 export const chatConfig = () => ({ providers: activeProviders().map((p) => p.name) })

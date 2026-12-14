@@ -1,6 +1,7 @@
 // Builds src/knowledge/kb.json — the chunked knowledge base the chatbot retrieves from — out of the
 // site's own content (client/src/data). Re-run after content changes:  npm run build:kb
 import fs from 'node:fs'
+import crypto from 'node:crypto'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -118,11 +119,24 @@ for (const f of fs.readdirSync(blogDir).filter((x) => x.endsWith('.json') && !x.
 }
 
 // ---- chunk ----
+// Every chunk gets a STABLE key (page + section, not its position) and a content hash. The vector index uses them to
+// re-embed only what changed, and never duplicate rows when the site content is rebuilt.
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80)
+const seenKeys = new Map()
+const uniqueKey = (url, section) => {
+  const base = `${url}#${slug(section)}`
+  const n = seenKeys.get(base) ?? 0
+  seenKeys.set(base, n + 1)
+  return n ? `${base}~${n + 1}` : base // two sections with the same heading on one page keep distinct, repeatable keys
+}
 const chunks = []
 for (const d of docs) {
   for (const u of d.units) {
     split(u.text).forEach((text, i, arr) => {
-      chunks.push({ id: chunks.length, title: d.title, section: arr.length > 1 ? `${u.heading} (${i + 1}/${arr.length})` : u.heading, url: d.url, type: d.type, text })
+      const section = arr.length > 1 ? `${u.heading} (${i + 1}/${arr.length})` : u.heading
+      const key = uniqueKey(d.url, section)
+      const hash = crypto.createHash('sha256').update(`${d.title}\n${section}\n${text}`).digest('hex').slice(0, 24)
+      chunks.push({ id: chunks.length, key, hash, title: d.title, section, url: d.url, type: d.type, text })
     })
   }
 }
