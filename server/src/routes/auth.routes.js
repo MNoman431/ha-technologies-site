@@ -1,7 +1,7 @@
 import { Router } from 'express'
-import { forgotPassword, login, me, resetPassword, signup } from '../controllers/auth.controller.js'
+import { forgotPassword, login, me, resetPassword, signup, verifyOtp } from '../controllers/auth.controller.js'
 import { requireAuth } from '../middleware/auth.js'
-import { authLimiter, resetLimiter } from '../middleware/rateLimit.js'
+import { authLimiter, resetLimiter, verifyLimiter } from '../middleware/rateLimit.js'
 
 const router = Router()
 
@@ -9,6 +9,7 @@ router.post('/signup', authLimiter, signup)
 router.post('/login', authLimiter, login)
 router.get('/me', requireAuth, me)
 router.post('/forgot-password', resetLimiter, forgotPassword)
+router.post('/verify-otp', verifyLimiter, verifyOtp)
 router.post('/reset-password', resetLimiter, resetPassword)
 
 export default router

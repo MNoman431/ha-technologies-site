@@ -91,9 +91,11 @@ export const signup = (payload) => post('/auth/signup', payload)
 export const login = (payload) => post('/auth/login', payload)
 /** GET /api/auth/me → { user } */
 export const getMe = (token) => request('/auth/me', { token })
-/** POST /api/auth/forgot-password — { email } → { message, devResetLink? (development only) } */
+/** POST /api/auth/forgot-password — { email } → { message, devOtp? (development only, when no SMTP) }. Emails a 6-digit code. */
 export const forgotPassword = (payload) => post('/auth/forgot-password', payload)
-/** POST /api/auth/reset-password — { token, password } → { token, user } */
+/** POST /api/auth/verify-otp — { email, otp } → { resetToken } */
+export const verifyOtp = (payload) => post('/auth/verify-otp', payload)
+/** POST /api/auth/reset-password — { token: resetToken, password } → { token, user } */
 export const resetPassword = (payload) => post('/auth/reset-password', payload)
 
 /** POST /api/chat — { message, history } → { answer, sources: [{ title, url }], mode } */

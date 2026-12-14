@@ -16,5 +16,7 @@ const limiter = (windowMinutes, limit, message) =>
 export const authLimiter = limiter(15, 20, 'Too many attempts. Please wait a few minutes and try again.')
 /** Forgot / reset: stops the endpoint being used to spam an inbox. */
 export const resetLimiter = limiter(15, 8, 'Too many reset requests. Please wait a few minutes and try again.')
+/** Code verification: per-account attempts are capped in the database; this slows one IP spraying many accounts. */
+export const verifyLimiter = limiter(15, 20, 'Too many attempts. Please wait a few minutes and try again.')
 /** Public chat: generous for real visitors, tight enough to protect the LLM budget. */
 export const chatLimiter = limiter(1, 15, 'You’re sending messages very quickly. Please wait a moment and try again.')

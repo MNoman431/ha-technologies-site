@@ -8,6 +8,7 @@ const COLUMNS = `
   token_version AS "tokenVersion",
   reset_token_hash AS "resetTokenHash",
   reset_token_expires AS "resetTokenExpires",
+  otp_sent_at AS "otpSentAt",
   created_at AS "createdAt",
   updated_at AS "updatedAt"`
 
@@ -53,10 +54,50 @@ export async function consumeResetToken(hash, passwordHash) {
   return one(await query(
     `UPDATE users
         SET password_hash = $2, token_version = token_version + 1,
-            reset_token_hash = NULL, reset_token_expires = NULL, updated_at = now()
+            reset_token_hash = NULL, reset_token_expires = NULL,
+            otp_hash = NULL, otp_expires = NULL, otp_attempts = 0, updated_at = now()
       WHERE reset_token_hash = $1 AND reset_token_expires > now()
       RETURNING ${COLUMNS}`,
     [hash, passwordHash],
+  ))
+}
+
+// ---- password OTP -------------------------------------------------------------------------------------------------
+
+/** Stores a fresh OTP hash (replacing any earlier one) and resets the attempt counter. */
+export async function setOtp(id, hash, expires) {
+  await query(
+    `UPDATE users SET otp_hash = $2, otp_expires = $3, otp_attempts = 0, otp_sent_at = now(), updated_at = now() WHERE id = $1`,
+    [id, hash, expires],
+  )
+}
+
+/**
+ * Counts one verification attempt BEFORE the code is compared, in a single statement, so parallel guesses
+ * can't beat the limit. Returns { id, otpHash, attempts } while a live OTP with attempts left exists, else null.
+ */
+export async function bumpOtpAttempt(email, maxAttempts) {
+  return one(await query(
+    `UPDATE users SET otp_attempts = otp_attempts + 1
+      WHERE email = $1 AND otp_hash IS NOT NULL AND otp_expires > now() AND otp_attempts < $2
+      RETURNING id, otp_hash AS "otpHash", otp_attempts AS attempts`,
+    [email, maxAttempts],
+  ))
+}
+
+/** Invalidates the OTP (after too many wrong tries, or when the email could not be sent) and lifts the resend cooldown. */
+export async function clearOtp(id) {
+  await query(`UPDATE users SET otp_hash = NULL, otp_expires = NULL, otp_attempts = 0, otp_sent_at = NULL WHERE id = $1`, [id])
+}
+
+/** Atomically swaps a correct OTP for a reset token: only one of several simultaneous correct requests wins. */
+export async function exchangeOtpForResetToken(id, otpHash, resetHash, resetExpires) {
+  return one(await query(
+    `UPDATE users SET reset_token_hash = $3, reset_token_expires = $4,
+            otp_hash = NULL, otp_expires = NULL, otp_attempts = 0, updated_at = now()
+      WHERE id = $1 AND otp_hash = $2 AND otp_expires > now()
+      RETURNING id`,
+    [id, otpHash, resetHash, resetExpires],
   ))
 }
 

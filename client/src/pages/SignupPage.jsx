@@ -21,7 +21,7 @@ export default function SignupPage() {
     onSubmit: async (v) => {
       const user = await signup({ name: v.name.trim(), email: v.email.trim(), password: v.password })
       // No session is started: send them to log in, with a one-time notice and their email pre-filled.
-      navigate(next ? `/login?next=${encodeURIComponent(next)}` : '/login', { replace: true, state: { justRegistered: true, email: user.email } })
+      navigate(next ? `/login?next=${encodeURIComponent(next)}` : '/login', { replace: true, state: { notice: 'Account created. Please log in.', email: user.email } })
     },
   })
   const { values, errors, setField } = form

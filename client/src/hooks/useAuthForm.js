@@ -40,5 +40,5 @@ export function useAuthForm({ initial, validators = {}, onSubmit }) {
     }
   }
 
-  return { values, errors, formError, submitting, setField, handleSubmit }
+  return { values, errors, formError, submitting, setField, setFormError, handleSubmit }
 }

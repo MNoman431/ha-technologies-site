@@ -22,8 +22,9 @@ The React app (`cd client && npm run dev`) proxies `/api` to port 5000 (see `cli
 | POST | `/api/auth/signup` | `name, email, password` | 201 + `{ token, user }`; 409 if the email exists |
 | POST | `/api/auth/login` | `email, password` | 200 + `{ token, user }`; 401 on bad credentials |
 | GET | `/api/auth/me` | — (`Authorization: Bearer <token>`) | current user |
-| POST | `/api/auth/forgot-password` | `email` | always the same reply; emails a link (or logs it in dev) |
-| POST | `/api/auth/reset-password` | `token, password` | single use, expires; revokes older sessions |
+| POST | `/api/auth/forgot-password` | `email` | always the same reply; emails a 6-digit code (logged + returned as `devOtp` in dev without SMTP). 60s resend cooldown |
+| POST | `/api/auth/verify-otp` | `email, otp` | 200 + `{ resetToken }`; 400 if wrong/expired. Code expires in 10 min and dies after 5 wrong tries |
+| POST | `/api/auth/reset-password` | `token (resetToken), password` | single use, expires; revokes older sessions |
 | GET | `/api/health` | — | liveness + database check (503 if the database is unreachable) |
 
 Passwords: 8+ chars with a letter and a number, bcrypt (12 rounds). Reset tokens are random, stored hashed, valid `RESET_TOKEN_TTL_MINUTES`.

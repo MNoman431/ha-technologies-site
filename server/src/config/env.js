@@ -24,6 +24,9 @@ export const env = {
   databaseSsl: process.env.DATABASE_SSL !== 'false' && !/@(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(process.env.DATABASE_URL || ''),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   resetTtlMinutes: int(process.env.RESET_TOKEN_TTL_MINUTES, 30),
+  otpTtlMinutes: int(process.env.OTP_TTL_MINUTES, 10),
+  otpResendSeconds: int(process.env.OTP_RESEND_SECONDS, 60),
+  otpMaxAttempts: int(process.env.OTP_MAX_ATTEMPTS, 5),
   chat: {
     // Optional LLM providers. With neither key set the chatbot still answers by quoting the best-matching site content.
     // CHAT_PROVIDER = groq | anthropic forces one; otherwise Groq is tried first (if keyed), then Anthropic.

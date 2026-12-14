@@ -6,6 +6,7 @@ process.env.NODE_ENV = 'development'
 process.env.CLIENT_URL = 'http://localhost:5173'
 process.env.DISABLE_RATE_LIMIT = '1'
 delete process.env.SMTP_HOST
+process.env.OTP_RESEND_SECONDS = '0' // cooldown is tested explicitly below
 
 const { setQueryRunner, query } = await import('../src/db/index.js')
 const pglite = new PGlite()
@@ -69,35 +70,75 @@ r = await call('GET', '/auth/me'); check('me without token 401', r.status === 40
 r = await call('GET', '/auth/me', undefined, { Authorization: 'Bearer garbage' }); check('me with bad token 401', r.status === 401)
 r = await call('GET', '/auth/me', undefined, { Authorization: `Bearer ${token2}` }); check('me with token 200 (read from PostgreSQL)', r.status === 200 && r.json.user.name === 'Test User' && typeof r.json.user.createdAt === 'string')
 
-r = await call('POST', '/auth/forgot-password', { email: 'ghost@example.com' }); const ghostMsg = r.json.message
-check('forgot unknown email: generic 200, no dev link', r.status === 200 && !r.json.devResetLink)
-r = await call('POST', '/auth/forgot-password', { email: user.email }); check('forgot known email: same message + devResetLink', r.status === 200 && r.json.message === ghostMsg && /reset-password\?token=/.test(r.json.devResetLink ?? ''))
-const resetToken = new URL(r.json.devResetLink).searchParams.get('token')
-const afterForgot = await row('test.user@example.com')
-check('reset token stored hashed with a future expiry', afterForgot.reset_token_hash && afterForgot.reset_token_hash !== resetToken && new Date(afterForgot.reset_token_expires) > new Date())
+const { env } = await import('../src/config/env.js')
+const getOtp = async (email) => (await call('POST', '/auth/forgot-password', { email })).json.devOtp
+const verify = (email, otp) => call('POST', '/auth/verify-otp', { email, otp })
+const redeem = (token, password) => call('POST', '/auth/reset-password', { token, password })
 
-r = await call('POST', '/auth/reset-password', { token: 'not-a-real-token', password: 'NewPassw0rd' }); check('reset with bad token 400', r.status === 400)
-r = await call('POST', '/auth/reset-password', { token: resetToken, password: 'weak' }); check('reset with weak password 422 (token not consumed)', r.status === 422 && (await row('test.user@example.com')).reset_token_hash)
-const [a, b] = await Promise.all([1, 2].map(() => call('POST', '/auth/reset-password', { token: resetToken, password: 'NewPassw0rd' })))
-check('two simultaneous redemptions: exactly one succeeds', [a.status, b.status].sort().join() === '200,400', `${a.status},${b.status}`)
-const token3 = (a.status === 200 ? a : b).json.token
+r = await call('POST', '/auth/forgot-password', { email: 'ghost@example.com' }); const ghostMsg = r.json.message
+check('forgot unknown email: generic 200, no code leaked (dev hint explains why)', r.status === 200 && !r.json.devOtp && /No account exists/.test(r.json.devHint ?? ''))
+r = await call('POST', '/auth/forgot-password', { email: user.email })
+check('forgot known email: same message + 6-digit devOtp (no SMTP, dev only)', r.status === 200 && r.json.message === ghostMsg && /^\d{6}$/.test(r.json.devOtp ?? ''))
+const otp = r.json.devOtp
+const afterForgot = await row('test.user@example.com')
+check('OTP stored only as a hash with a ~10 minute expiry', afterForgot.otp_hash && !afterForgot.otp_hash.includes(otp) && afterForgot.otp_hash.length === 64 && new Date(afterForgot.otp_expires) > new Date() && new Date(afterForgot.otp_expires) - Date.now() <= 10 * 60_000 + 5000)
+r = await call('POST', '/auth/forgot-password', { email: 'not-an-email' }); check('forgot with invalid email 422', r.status === 422)
+
+// verify-otp: validation, wrong code, unknown email
+r = await verify(user.email, '12ab'); check('verify with malformed code 422', r.status === 422)
+const wrong = otp === '000000' ? '111111' : '000000'
+r = await verify(user.email, wrong); check('wrong code 400 (generic message)', r.status === 400 && /incorrect or has expired/.test(r.json.message))
+r = await verify('ghost@example.com', otp); check('code for unknown email 400 (same message)', r.status === 400 && /incorrect or has expired/.test(r.json.message))
+check('wrong guess counted', (await row('test.user@example.com')).otp_attempts === 1)
+
+// correct code -> reset token, single use, atomic
+const [v1, v2] = await Promise.all([verify(user.email, otp), verify(user.email, otp)])
+check('two simultaneous correct submissions: exactly one gets a reset token', [v1.status, v2.status].sort().join() === '200,400', `${v1.status},${v2.status}`)
+const resetToken = (v1.status === 200 ? v1 : v2).json.resetToken
+const afterVerify = await row('test.user@example.com')
+check('OTP cleared; reset token stored hashed', afterVerify.otp_hash === null && afterVerify.reset_token_hash && afterVerify.reset_token_hash !== resetToken)
+r = await verify(user.email, otp); check('used code cannot be reused', r.status === 400)
+
+r = await redeem('not-a-real-token', 'NewPassw0rd'); check('reset with bad token 400', r.status === 400)
+r = await redeem(resetToken, 'weak'); check('reset with weak password 422 (token not consumed)', r.status === 422 && (await row('test.user@example.com')).reset_token_hash)
+r = await redeem(resetToken, 'NewPassw0rd'); const token3 = r.json.token
+check('reset with token + valid password 200 + fresh session', r.status === 200 && !!token3)
 const afterReset = await row('test.user@example.com')
-check('reset cleared token, bumped token_version, changed hash', afterReset.reset_token_hash === null && afterReset.reset_token_expires === null && afterReset.token_version === 1 && afterReset.password_hash !== dbRow.password_hash)
-r = await call('POST', '/auth/reset-password', { token: resetToken, password: 'AnotherPass1' }); check('reset token is single-use', r.status === 400)
+check('reset cleared token & otp, bumped token_version, changed hash', afterReset.reset_token_hash === null && afterReset.otp_hash === null && afterReset.token_version === 1 && afterReset.password_hash !== dbRow.password_hash)
+r = await redeem(resetToken, 'AnotherPass1'); check('reset token is single-use', r.status === 400)
 r = await call('GET', '/auth/me', undefined, { Authorization: `Bearer ${token1}` }); check('old JWT revoked after reset', r.status === 401)
 r = await call('GET', '/auth/me', undefined, { Authorization: `Bearer ${token3}` }); check('new JWT works', r.status === 200)
 r = await call('POST', '/auth/login', { email: user.email, password: user.password }); check('old password no longer works', r.status === 401)
 r = await call('POST', '/auth/login', { email: user.email, password: 'NewPassw0rd' }); check('new password works', r.status === 200)
 
+// brute force: 5 wrong tries kill the code, even the right one afterwards
+let o2 = await getOtp(user.email)
+const bad = o2 === '000000' ? '111111' : '000000'
+for (let i = 0; i < env.otpMaxAttempts; i++) r = await verify(user.email, bad)
+check('5th wrong guess invalidates the code', (await row('test.user@example.com')).otp_hash === null)
+r = await verify(user.email, o2); check('correct code after lock-out is rejected', r.status === 400)
+// parallel guessing cannot exceed the attempt limit
+o2 = await getOtp(user.email)
+const burst = await Promise.all(Array.from({ length: 12 }, () => verify(user.email, bad)))
+check('12 parallel wrong guesses: the code still dies after 5 attempts', burst.every((x) => x.status === 400) && (await row('test.user@example.com')).otp_hash === null)
 // expiry
-const tok2 = (await call('POST', '/auth/forgot-password', { email: user.email })).json.devResetLink.split('token=')[1]
+o2 = await getOtp(user.email)
+await query(`UPDATE users SET otp_expires = now() - interval '1 second' WHERE email = $1`, ['test.user@example.com'])
+r = await verify(user.email, o2); check('expired code rejected', r.status === 400)
+// a newer code supersedes an older one
+const c1 = await getOtp(user.email), c2 = await getOtp(user.email)
+if (c1 !== c2) { r = await verify(user.email, c1); check('older code stops working once a newer one is issued', r.status === 400) }
+r = await verify(user.email, c2); check('newest code works', r.status === 200 && !!r.json.resetToken)
+// expired reset token
 await query(`UPDATE users SET reset_token_expires = now() - interval '1 second' WHERE email = $1`, ['test.user@example.com'])
-r = await call('POST', '/auth/reset-password', { token: tok2, password: 'ExpiredTry1' }); check('expired reset token rejected', r.status === 400)
-// a newer link supersedes an older one
-const l1 = (await call('POST', '/auth/forgot-password', { email: user.email })).json.devResetLink.split('token=')[1]
-const l2 = (await call('POST', '/auth/forgot-password', { email: user.email })).json.devResetLink.split('token=')[1]
-r = await call('POST', '/auth/reset-password', { token: l1, password: 'OlderLink1x' }); check('older reset link stops working once a newer one is issued', r.status === 400)
-r = await call('POST', '/auth/reset-password', { token: l2, password: 'NewestLink1x' }); check('newest reset link works', r.status === 200)
+r = await redeem(r.json.resetToken, 'ExpiredTry1x'); check('expired reset token rejected', r.status === 400)
+// resend cooldown
+await query(`UPDATE users SET otp_sent_at = NULL WHERE email = $1`, ['test.user@example.com'])
+env.otpResendSeconds = 60
+const first = await getOtp(user.email); const second = await getOtp(user.email)
+check('resend within the cooldown does not issue a second code (same generic reply)', !!first && second === undefined)
+r = await call('POST', '/auth/forgot-password', { email: user.email }); check('cooldown reply explains itself in dev', /already emailed/.test(r.json.devHint ?? ''))
+env.otpResendSeconds = 0
 
 r = await call('POST', '/auth/login', '{bad json', {}); check('malformed JSON -> 400 JSON error', r.status === 400 && r.json?.ok === false)
 r = await call('GET', '/nope'); check('unknown route -> JSON 404', r.status === 404 && r.json?.ok === false)
