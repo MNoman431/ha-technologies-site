@@ -1,0 +1,60 @@
+name: ClickUp UI task -> Pull Request
+
+# Every 10 minutes: look in ClickUp for open tasks tagged "ai-ui", let Groq make the small edit in client/src,
+# check that `npm run build` passes, and open a Pull Request on a new branch (ai/clickup-<id>-<slug>).
+# Nothing is ever pushed to main or merged automatically. See .github/scripts/ui-task.mjs for the safety rules.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # GitHub may delay scheduled runs by a few minutes; it only runs from the default branch
+  workflow_dispatch:
+    inputs:
+      task_id:
+        description: 'Task id (ClickUp id, or any short id for a test, e.g. test1)'
+        required: true
+      title:
+        description: 'Task title, e.g. "Make the navbar background black"'
+        required: true
+      description:
+        description: 'More detail (optional)'
+        required: false
+        default: ''
+
+# One run at a time: two runs must never edit and push at once.
+concurrency:
+  group: clickup-ui-task
+  cancel-in-progress: false
+
+permissions:
+  contents: write        # push the ai/clickup-* branch
+  pull-requests: write   # open the PR
+
+jobs:
+  ui-task:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      # The script runs `npm ci` itself, only when a task actually needs a build, so idle 10-minute ticks stay cheap.
+      - name: Run ClickUp UI task
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLICKUP_API_TOKEN: ${{ secrets.CLICKUP_API_TOKEN }}
+          CLICKUP_LIST_ID: ${{ secrets.CLICKUP_LIST_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_MODEL: openai/gpt-oss-120b
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          MAX_TASKS_PER_RUN: '1'
+          # Manual runs (workflow_dispatch) pass the task here; scheduled runs leave these empty and read ClickUp instead.
+          TASK_ID: ${{ github.event.inputs.task_id }}
+          TASK_TITLE: ${{ github.event.inputs.title }}
+          TASK_DESCRIPTION: ${{ github.event.inputs.description }}
+        run: node .github/scripts/ui-task.mjs
