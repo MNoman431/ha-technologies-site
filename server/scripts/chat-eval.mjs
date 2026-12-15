@@ -3,6 +3,7 @@
 import { env } from '../src/config/env.js'
 import { retrieveBm25 as retrieve } from '../src/services/rag/retrieve.js'
 import { answer, NO_ANSWER } from '../src/services/chat.service.js'
+import { ASK_NAME } from '../src/services/smalltalk.js'
 
 const inScope = [
   ['Do you build mobile apps?', '/app-development/'],
@@ -72,6 +73,27 @@ check(n.mode === 'no-answer' && n.answer === NO_ANSWER && n.sources.length === 0
   Object.assign(env.chat, { groqKey: '', apiKey: '', provider: '' })
   await run({}, 'no keys -> retrieval, zero network calls', 'retrieval', undefined, '')
   Object.assign(env.chat, saved); globalThis.fetch = realFetch; console.error = quiet
+}
+
+// ---- small talk: greetings must never fall into the "no reliable information" refusal ----
+{
+  const asked = [{ role: 'assistant', content: 'Hello! ' + ASK_NAME }]
+  for (const g of ['aoa', 'AOA', 'assalam o alaikum', 'Assalam-o-Alaikum', 'assalamualaikum', 'salam', 'hi', 'Hello!', 'hy', 'hey there', 'good morning']) {
+    const r = await answer(g, [])
+    check(r.mode === 'smalltalk' && r.answer !== NO_ANSWER && r.answer.includes(ASK_NAME) && r.sources.length === 0, `greeting: "${g}"`, r.mode)
+  }
+  check((await answer('aoa', [])).answer.startsWith('Wa alaikum assalam'), 'salam gets a salam reply')
+  for (const q of ['hi, do you build mobile apps?', 'salam what is your price', 'hello I need a website', 'careers']) {
+    check((await answer(q, [])).mode !== 'smalltalk', `greeting + question still goes to retrieval: "${q}"`)
+  }
+  const nm = await answer('my name is ahmed khan', asked)
+  check(nm.mode === 'smalltalk' && nm.answer.includes('Nice to meet you, Ahmed Khan!'), 'name reply is acknowledged', nm.answer)
+  check((await answer('Ali', asked)).answer.includes('Nice to meet you, Ali!'), 'bare name is acknowledged')
+  check((await answer('Ali', [])).mode !== 'smalltalk', 'a bare word is not a name unless we asked')
+  for (const q of ['do you build apps', 'I need a website', 'pricing', 'ali@x.com']) {
+    check((await answer(q, asked)).mode !== 'smalltalk' || false, `not mistaken for a name: "${q}"`)
+  }
+  check((await answer('thanks!', [])).mode === 'smalltalk' && (await answer('bye', [])).mode === 'smalltalk', 'thanks and goodbye are handled')
 }
 
 console.log(fails ? `\n${fails} FAILED` : '\nALL PASS')

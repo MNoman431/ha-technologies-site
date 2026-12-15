@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { sendChat } from '../services/api.js'
 
-const GREETING = 'Hi! I’m Hamdan, HA Technologies’ digital consultant. Ask me about our services, products, work, team or careers.'
+const GREETING = 'Hi! I’m Hamdan, HA Technologies’ digital consultant. May I know your name?'
 
 /** Chat state for the widget: messages, send(), and a pending flag. History sent to the API is capped. */
 export function useChat() {
@@ -14,7 +14,7 @@ export function useChat() {
     const message = text.trim()
     if (!message || busy.current) return
     busy.current = true
-    const history = messages.filter((m) => m.id !== 0 && !m.error).map(({ role, content }) => ({ role, content }))
+    const history = messages.filter((m) => !m.error).map(({ role, content }) => ({ role, content }))
     setMessages((m) => [...m, { id: nextId.current++, role: 'user', content: message }])
     setPending(true)
     try {
