@@ -1,8 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { MessageCircle, Send, X } from 'lucide-react'
+import { CornerDownLeft, MessageCircle, RotateCcw, X } from 'lucide-react'
 import { useChat } from '../../hooks/useChat.js'
 import { useDismiss } from '../../hooks/useDismiss.js'
+import ChatAvatar from './ChatAvatar.jsx'
 import ChatMessage from './ChatMessage.jsx'
 
 const MAX = 800
@@ -12,7 +13,7 @@ const SUGGESTIONS = ['What services do you offer?', 'Do you build mobile apps?',
 export default function ChatWidget() {
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState('')
-  const { messages, pending, send, onlyGreeting } = useChat()
+  const { messages, pending, send, reset, onlyGreeting } = useChat()
   const panelRef = useRef(null)
   const listRef = useRef(null)
   const inputRef = useRef(null)
@@ -51,11 +52,15 @@ export default function ChatWidget() {
             style={{ transformOrigin: 'bottom right' }}
             className="absolute bottom-16 right-0 flex h-[min(34rem,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-[24rem] flex-col overflow-hidden rounded-xl border border-border bg-white shadow-2xl"
           >
-            <header className="flex items-center justify-between bg-ink px-4 py-3 text-on-ink">
-              <div>
-                <h2 id={titleId} className="font-display text-base font-semibold">Ask HA</h2>
-                <p className="text-xs text-ink-muted">Answers from the HA Technologies site</p>
+            <header className="flex items-center gap-3 bg-ink px-4 py-3 text-on-ink">
+              <ChatAvatar size={40} online />
+              <div className="min-w-0 flex-1">
+                <h2 id={titleId} className="font-display text-base font-semibold leading-tight">Hamdan</h2>
+                <p className="truncate text-xs text-ink-muted">Digital consultant · HA Technologies</p>
               </div>
+              <button type="button" onClick={reset} aria-label="Start a new conversation" title="New conversation" className="rounded p-1.5 text-ink-muted transition hover:bg-white/10 hover:text-white">
+                <RotateCcw size={17} aria-hidden="true" />
+              </button>
               <button type="button" onClick={() => { setOpen(false); launcherRef.current?.focus() }} aria-label="Close chat" className="rounded p-1.5 text-ink-muted transition hover:bg-white/10 hover:text-white">
                 <X size={18} aria-hidden="true" />
               </button>
@@ -86,22 +91,27 @@ export default function ChatWidget() {
               </div>
             )}
 
-            <form onSubmit={submit} className="flex items-center gap-2 border-t border-border bg-white p-3">
-              <label htmlFor={`${titleId}-q`} className="sr-only">Your question</label>
-              <input
-                id={`${titleId}-q`}
-                ref={inputRef}
-                value={draft}
-                onChange={(e) => setDraft(e.target.value)}
-                maxLength={MAX}
-                autoComplete="off"
-                placeholder="Ask about our services…"
-                className="min-w-0 flex-1 rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
-              />
-              <button type="submit" disabled={!draft.trim() || pending} aria-label="Send message" className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-primary text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50">
-                <Send size={16} aria-hidden="true" />
-              </button>
-            </form>
+            <div className="border-t border-border bg-white px-3 pb-2.5 pt-3">
+              <form onSubmit={submit} className="relative">
+                <label htmlFor={`${titleId}-q`} className="sr-only">Your question</label>
+                <textarea
+                  id={`${titleId}-q`}
+                  ref={inputRef}
+                  rows={2}
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) submit(e) }}
+                  maxLength={MAX}
+                  autoComplete="off"
+                  placeholder="Ask HA about our services..."
+                  className="block w-full resize-none rounded-xl border border-border bg-white py-2.5 pl-3.5 pr-12 text-sm leading-5 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25"
+                />
+                <button type="submit" disabled={!draft.trim() || pending} aria-label="Send message" className="absolute bottom-2.5 right-2.5 grid h-8 w-8 place-items-center rounded-lg bg-primary/10 text-primary transition hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-primary/10 disabled:hover:text-primary">
+                  <CornerDownLeft size={16} aria-hidden="true" />
+                </button>
+              </form>
+              <p className="mt-2 text-center text-[11px] leading-4 text-muted-foreground">Answers come from the HA Technologies site. Please don’t share passwords or payment details.</p>
+            </div>
           </motion.section>
         )}
       </AnimatePresence>
@@ -112,12 +122,16 @@ export default function ChatWidget() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? 'Close chat' : 'Open chat: Ask HA'}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.95 }}
-        className="flex h-14 items-center gap-2 rounded-full bg-primary px-4 text-white shadow-lg transition-colors hover:bg-primary-hover sm:px-5"
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.97 }}
+        className="flex items-center gap-3 rounded-full border border-teal/40 bg-ink py-2 pl-2.5 pr-4 text-left text-on-ink shadow-lg transition-colors hover:border-teal sm:pr-5"
       >
-        {open ? <X size={22} aria-hidden="true" /> : <MessageCircle size={22} aria-hidden="true" />}
-        <span className="hidden text-sm font-semibold sm:inline">{open ? 'Close' : 'Ask HA'}</span>
+        <ChatAvatar size={38} ring />
+        <span className="hidden min-w-0 sm:block">
+          <span className="block text-sm font-bold leading-tight text-white">Ask HA</span>
+          <span className="block text-xs leading-tight text-ink-muted">Your Tech Guide</span>
+        </span>
+        {open ? <X size={22} className="text-teal" aria-hidden="true" /> : <MessageCircle size={22} className="text-teal" aria-hidden="true" />}
       </motion.button>
     </div>
   )

@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { sendChat } from '../services/api.js'
 
-const GREETING = 'Hi! I’m Ask HA. Ask me about our services, products, work, team or careers.'
+const GREETING = 'Hi! I’m Hamdan, HA Technologies’ digital consultant. Ask me about our services, products, work, team or careers.'
 
 /** Chat state for the widget: messages, send(), and a pending flag. History sent to the API is capped. */
 export function useChat() {
@@ -28,5 +28,12 @@ export function useChat() {
     }
   }, [messages])
 
-  return { messages, pending, send, onlyGreeting: messages.length === 1 }
+  // Start over. Ignored while a reply is in flight so a late answer can't land in the new conversation.
+  const reset = useCallback(() => {
+    if (busy.current) return
+    nextId.current = 1
+    setMessages([{ id: 0, role: 'assistant', content: GREETING, sources: [] }])
+  }, [])
+
+  return { messages, pending, send, reset, onlyGreeting: messages.length === 1 }
 }

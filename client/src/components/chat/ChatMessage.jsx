@@ -7,7 +7,7 @@ export default function ChatMessage({ message, onRetry, onNavigate }) {
     <li className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
       <div
         className={`max-w-[88%] whitespace-pre-line rounded-lg px-3.5 py-2.5 text-sm leading-relaxed ${
-          mine ? 'bg-primary text-white' : message.error ? 'border border-red-200 bg-red-50 text-red-800' : 'bg-muted text-foreground'
+          mine ? 'bg-[#0d5c52] text-white' : message.error ? 'border border-red-200 bg-red-50 text-red-800' : 'bg-muted text-foreground'
         }`}
       >
         {message.content}
