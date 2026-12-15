@@ -24,7 +24,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 94px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 95px; }
   body { @apply bg-white font-sans text-base text-foreground antialiased; }
   h1, h2, h3, h4 { @apply font-display; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-primary; }
@@ -32,7 +32,7 @@
 
 @layer components {
   .container-page { @apply mx-auto w-full max-w-[1328px] px-5 md:px-6; }
-  .section { @apply py-16 md:py-[84px]; }
+  .section { @apply py-[55px] md:py-[84px]; }
   .eyebrow {
     @apply mb-[15px] flex items-center gap-3 text-xs font-bold uppercase leading-[18px] tracking-wide;
   }

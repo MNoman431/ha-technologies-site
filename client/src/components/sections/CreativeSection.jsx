@@ -1,6 +1,6 @@
 import { creative } from '../../data/contentData.js'
 import Button from '../ui/Button.jsx'
-import KnotGraphic from '../ui/KnotGraphic.jsx'
+import CreativeVisual from '../ui/CreativeVisual.jsx'
 import Reveal from '../ui/Reveal.jsx'
 
 export default function CreativeSection() {
@@ -23,7 +23,7 @@ export default function CreativeSection() {
           </dl>
           <Button as="a" href="#quotation" className="mt-10">{creative.cta}</Button>
         </div>
-        <KnotGraphic light className="mx-auto hidden w-full max-w-[520px] lg:block" />
+        <CreativeVisual className="mx-auto hidden w-full max-w-[520px] lg:block" />
       </Reveal>
     </section>
   )

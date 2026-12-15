@@ -1,7 +1,7 @@
 import { marketing } from '../../data/contentData.js'
 import Button from '../ui/Button.jsx'
 import Icon from '../ui/Icon.jsx'
-import RingsGraphic from '../ui/RingsGraphic.jsx'
+import RingsVisual from '../ui/RingsVisual.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
 import Reveal, { RevealGroup, RevealItem } from '../ui/Reveal.jsx'
 
@@ -12,7 +12,7 @@ export default function MarketingSection() {
         <SectionHeading eyebrow={marketing.eyebrow} title={marketing.title} aside={marketing.aside} />
         <div className="mt-[38px] grid items-center gap-10 lg:grid-cols-[1fr_636px] lg:gap-16">
           <Reveal className="flex flex-col items-center">
-            <RingsGraphic className="h-auto w-full max-w-[420px]" />
+            <RingsVisual className="w-full max-w-[420px]" />
             <p className="mt-8 text-xs uppercase text-muted-foreground">{marketing.tagline}</p>
           </Reveal>
           <RevealGroup as="ol">
