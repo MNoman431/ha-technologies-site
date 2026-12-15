@@ -8,10 +8,11 @@ const USE_API = false
 
 /** Errors carry `status` and (for validation failures) `fields` so forms can show per-field messages. */
 export class ApiError extends Error {
-  constructor(message, status, fields) {
+  constructor(message, status, fields, code) {
     super(message)
     this.status = status
     this.fields = fields
+    this.code = code // e.g. EMAIL_NOT_VERIFIED
   }
 }
 
@@ -26,7 +27,7 @@ async function request(path, { token, headers, ...options } = {}) {
     throw new ApiError('Can’t reach the server. Check your connection and try again.', 0)
   }
   const body = await res.json().catch(() => ({}))
-  if (!res.ok) throw new ApiError(body.message || `Request failed (${res.status})`, res.status, body.fields)
+  if (!res.ok) throw new ApiError(body.message || `Request failed (${res.status})`, res.status, body.fields, body.code)
   return body
 }
 
@@ -85,9 +86,13 @@ export async function getPost(slug) {
 // ---- Auth: always talks to the real API (there is no local fallback for accounts). ----
 const post = (path, payload) => request(path, { method: 'POST', body: JSON.stringify(payload) })
 
-/** POST /api/auth/signup — { name, email, password } → { token, user } */
+/** POST /api/auth/signup — { name, email, password } → { verificationRequired, email, emailSent, devOtp? }. Emails a 6-digit code; no session. */
 export const signup = (payload) => post('/auth/signup', payload)
-/** POST /api/auth/login — { email, password } → { token, user } */
+/** POST /api/auth/verify-email — { email, otp } → { verified }. Activates the account. */
+export const verifyEmail = (payload) => post('/auth/verify-email', payload)
+/** POST /api/auth/resend-verification — { email } → { message, devOtp? (development only) } */
+export const resendVerification = (payload) => post('/auth/resend-verification', payload)
+/** POST /api/auth/login — { email, password } → { token, user }. 403 with code EMAIL_NOT_VERIFIED until the email is verified. */
 export const login = (payload) => post('/auth/login', payload)
 /** GET /api/auth/me → { user } */
 export const getMe = (token) => request('/auth/me', { token })

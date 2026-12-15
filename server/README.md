@@ -19,8 +19,10 @@ The React app (`cd client && npm run dev`) proxies `/api` to port 5000 (see `cli
 ## Auth endpoints
 | Method | Path | Body | Notes |
 |---|---|---|---|
-| POST | `/api/auth/signup` | `name, email, password` | 201 + `{ token, user }`; 409 if the email exists |
-| POST | `/api/auth/login` | `email, password` | 200 + `{ token, user }`; 401 on bad credentials |
+| POST | `/api/auth/signup` | `name, email, password` | 201 + `{ verificationRequired, email, emailSent }`, **no token**: the account is unverified and a 6-digit code is emailed (returned as `devOtp` in dev without SMTP). 409 if a *verified* account has the email; re-signing up an unverified address reclaims it |
+| POST | `/api/auth/verify-email` | `email, otp` | 200 `{ verified: true }`; 400 if wrong/expired. Code expires in 10 min, dies after 5 wrong tries |
+| POST | `/api/auth/resend-verification` | `email` | always the same reply; 60s cooldown; sends only to existing unverified accounts |
+| POST | `/api/auth/login` | `email, password` | 200 + `{ token, user }`; 401 on bad credentials; **403 `code: EMAIL_NOT_VERIFIED`** until the email is verified |
 | GET | `/api/auth/me` | — (`Authorization: Bearer <token>`) | current user |
 | POST | `/api/auth/forgot-password` | `email` | always the same reply; emails a 6-digit code (logged + returned as `devOtp` in dev without SMTP). 60s resend cooldown |
 | POST | `/api/auth/verify-otp` | `email, otp` | 200 + `{ resetToken }`; 400 if wrong/expired. Code expires in 10 min and dies after 5 wrong tries |
@@ -92,3 +94,6 @@ Nothing is merged automatically. The workflow also runs hourly as a safety net, 
 **Register the webhook** (after the backend is deployed): `npm run webhook:clickup -- register https://<backend>/api/webhooks/clickup`.
 It prints the signing secret once; put it in `CLICKUP_WEBHOOK_SECRET`. `list` and `delete <id>` manage existing webhooks.
 Tests: `npm run test:webhook` (signature, filtering, retries, no secret in logs; stubbed ClickUp/GitHub, no network).
+
+### Email verification (migration `003_email_verification.sql`)
+Sign-up codes live in their own `verify_otp_*` columns (separate from the password-reset code) and are stored as keyed hashes. Accounts that existed before the migration are marked verified so nobody is locked out. A completed password reset also verifies the email, since the code was sent to it.

@@ -17,6 +17,7 @@ import ClientSupportPage from './pages/ClientSupportPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import SignupPage from './pages/SignupPage.jsx'
 import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
+import VerifyEmailPage from './pages/VerifyEmailPage.jsx'
 import AccountPage from './pages/AccountPage.jsx'
 import RequireAuth, { GuestOnly } from './components/auth/RequireAuth.jsx'
 import ServicePage from './pages/ServicePage.jsx'
@@ -60,6 +61,7 @@ export default function App() {
         <Route path="/login" element={<GuestOnly><LoginPage /></GuestOnly>} />
         <Route path="/signup" element={<GuestOnly><SignupPage /></GuestOnly>} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/verify-email" element={<GuestOnly><VerifyEmailPage /></GuestOnly>} />
         <Route path="/reset-password" element={<Navigate to="/forgot-password" replace />} />
         <Route path="/account" element={<RequireAuth><AccountPage /></RequireAuth>} />
         <Route path="/tech-news/:slug/" element={<BlogPostPage />} />

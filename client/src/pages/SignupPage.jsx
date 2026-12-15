@@ -19,9 +19,12 @@ export default function SignupPage() {
       confirm: (v, all) => (v === all.password ? '' : 'Passwords do not match.'),
     },
     onSubmit: async (v) => {
-      const user = await signup({ name: v.name.trim(), email: v.email.trim(), password: v.password })
-      // No session is started: send them to log in, with a one-time notice and their email pre-filled.
-      navigate(next ? `/login?next=${encodeURIComponent(next)}` : '/login', { replace: true, state: { notice: 'Account created. Please log in.', email: user.email } })
+      const res = await signup({ name: v.name.trim(), email: v.email.trim(), password: v.password })
+      // No session yet: the account is unverified. Next step is the 6-digit code that was just emailed.
+      navigate(next ? `/verify-email?next=${encodeURIComponent(next)}` : '/verify-email', {
+        replace: true,
+        state: { email: res.email, emailSent: res.emailSent, devOtp: res.devOtp, devHint: res.devHint },
+      })
     },
   })
   const { values, errors, setField } = form

@@ -36,19 +36,35 @@ export async function sendPasswordReset({ to, name, link }) {
   return { delivered: true, devLink: null }
 }
 
+const PURPOSES = {
+  reset: {
+    label: 'password reset code',
+    intro: 'Use this code to reset your HA Technologies password:',
+    plain: 'Your password reset code is:',
+    ignore: "If you didn't ask for this, ignore this email — your password won't change.",
+  },
+  verify: {
+    label: 'email verification code',
+    intro: 'Welcome to HA Technologies! Use this code to verify your email address:',
+    plain: 'Your email verification code is:',
+    ignore: "If you didn't create an account, you can ignore this email.",
+  },
+}
+
 /**
- * Emails the 6-digit password-reset code. Returns { delivered, devOtp }:
+ * Emails a 6-digit code. Returns { delivered, devOtp }:
  *  - SMTP configured → emailed, devOtp is null.
  *  - Not configured (development only) → the code is logged and returned so the flow can be tested.
  *  - Not configured in production → nothing is sent; that's a deployment error, logged loudly.
  */
-export async function sendPasswordOtp({ to, name, otp }) {
+async function sendOtpEmail(purpose, { to, name, otp }) {
+  const p = PURPOSES[purpose]
   if (!transport) {
     if (env.isProd) {
-      console.error('[mail] SMTP is not configured; password reset code NOT sent.')
+      console.error(`[mail] SMTP is not configured; ${p.label} NOT sent.`)
       return { delivered: false, devOtp: null }
     }
-    console.log(`\n[mail] SMTP not configured — password reset code for ${to}: ${otp}\n`)
+    console.log(`\n[mail] SMTP not configured — ${p.label} for ${to}: ${otp}\n`)
     return { delivered: false, devOtp: otp }
   }
   const minutes = env.otpTtlMinutes
@@ -56,15 +72,18 @@ export async function sendPasswordOtp({ to, name, otp }) {
     from: env.smtp.from,
     to,
     subject: `${otp} is your HA Technologies verification code`,
-    text: `Hi ${name},\n\nYour password reset code is: ${otp}\n\nIt expires in ${minutes} minutes. If you didn't ask for this, you can ignore this email — your password won't change.\n\nHA Technologies`,
+    text: `Hi ${name},\n\n${p.plain} ${otp}\n\nIt expires in ${minutes} minutes. ${p.ignore}\n\nHA Technologies`,
     html: `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;color:#1c2024">
   <p>Hi ${escapeHtml(name)},</p>
-  <p>Use this code to reset your HA Technologies password:</p>
+  <p>${p.intro}</p>
   <p style="font-size:32px;letter-spacing:8px;font-weight:700;background:#f1f6f5;padding:16px;text-align:center;border-radius:8px">${otp}</p>
-  <p style="color:#555">It expires in ${minutes} minutes. If you didn't ask for this, ignore this email — your password won't change.</p>
+  <p style="color:#555">It expires in ${minutes} minutes. ${p.ignore}</p>
 </div>`,
   })
   return { delivered: true, devOtp: null }
 }
+
+export const sendPasswordOtp = (args) => sendOtpEmail('reset', args)
+export const sendVerificationOtp = (args) => sendOtpEmail('verify', args)
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])

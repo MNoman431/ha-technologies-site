@@ -1,4 +1,4 @@
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import AuthCard, { FormError } from '../components/auth/AuthCard.jsx'
 import { Field, PasswordInput, control } from '../components/forms/fields.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -8,12 +8,22 @@ import { validateEmail } from '../lib/authValidation.js'
 
 export default function LoginPage() {
   const { login } = useAuth()
+  const navigate = useNavigate()
   const next = useSearchParams()[0].get('next')
   const { notice, email: knownEmail } = useLocation().state ?? {}
   const form = useAuthForm({
     initial: { email: knownEmail ?? '', password: '' },
     validators: { email: validateEmail, password: (v) => (v ? '' : 'Enter your password.') },
-    onSubmit: (v) => login({ email: v.email.trim(), password: v.password }), // <GuestOnly> redirects once signed in
+    onSubmit: async (v) => {
+      const email = v.email.trim()
+      try {
+        await login({ email, password: v.password }) // <GuestOnly> redirects once signed in
+      } catch (err) {
+        // Right password but the email was never confirmed: continue at the code step (it sends a fresh code).
+        if (err.code !== 'EMAIL_NOT_VERIFIED') throw err
+        navigate(next ? `/verify-email?next=${encodeURIComponent(next)}` : '/verify-email', { state: { email, fromLogin: true } })
+      }
+    },
   })
   const { values, errors, setField } = form
 

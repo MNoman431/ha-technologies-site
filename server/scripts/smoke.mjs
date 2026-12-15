@@ -44,25 +44,89 @@ const user = { name: 'Test User', email: 'Test.User@Example.com', password: 'Pas
 let r = await call('GET', '/health'); check('health 200 with db up', r.status === 200 && r.json.db === 'up', JSON.stringify(r.json))
 r = await call('POST', '/auth/signup', { name: 'A', email: 'nope', password: 'short' }); check('signup validation 422 with fields', r.status === 422 && r.json.fields?.name && r.json.fields?.email && r.json.fields?.password)
 r = await call('POST', '/auth/signup', { ...user, password: 'allletters' }); check('signup rejects password without a number', r.status === 422)
-r = await call('POST', '/auth/signup', user); check('signup 201 + token + normalised email', r.status === 201 && r.json.token && r.json.user.email === 'test.user@example.com', JSON.stringify(r.json))
+r = await call('POST', '/auth/signup', user); check('signup 201: verification required, NO session token, normalised email', r.status === 201 && r.json.verificationRequired && !r.json.token && !r.json.user && r.json.email === 'test.user@example.com' && /^\d{6}$/.test(r.json.devOtp), JSON.stringify(r.json))
+const signupOtp = r.json.devOtp
 check('signup response leaks no hash', !JSON.stringify(r.json).includes('passwordHash') && !JSON.stringify(r.json).includes('$2'))
 const dbRow = await row('test.user@example.com')
 check('user persisted in PostgreSQL with a bcrypt hash', dbRow && /^\$2[aby]\$12\$/.test(dbRow.password_hash) && dbRow.password_hash !== user.password)
 check('id is a uuid, timestamps set', /^[0-9a-f-]{36}$/.test(dbRow.id) && dbRow.created_at && dbRow.token_version === 0)
-const token1 = r.json.token
-r = await call('POST', '/auth/signup', { ...user, email: 'TEST.USER@example.com' }); check('duplicate email (any case) -> 409 via unique constraint', r.status === 409 && r.json.fields?.email, JSON.stringify(r.json))
+check('account starts unverified; code stored hashed with an expiry', dbRow.email_verified_at === null && dbRow.verify_otp_hash && dbRow.verify_otp_hash !== signupOtp && new Date(dbRow.verify_otp_expires) > new Date())
 
 // concurrency: five identical signups at once -> exactly one wins
 const race = await Promise.all(Array.from({ length: 5 }, () => call('POST', '/auth/signup', { name: 'Racer', email: 'race@example.com', password: 'Passw0rd!x' })))
 const wins = race.filter((x) => x.status === 201).length, dups = race.filter((x) => x.status === 409).length
-check('5 concurrent signups: exactly 1 created, 4 conflicts', wins === 1 && dups === 4, race.map((x) => x.status).join())
+check('5 concurrent signups of a NEW address: no errors, all accepted (unverified claims)', wins === 5 && dups === 0, race.map((x) => x.status).join())
 check('only one race row in table', (await query(`SELECT count(*)::int AS n FROM users WHERE email = 'race@example.com'`)).rows[0].n === 1)
 
 r = await call('POST', '/auth/login', { email: user.email, password: 'wrong-pass1' }); const badMsg = r.json?.message; check('login wrong password 401', r.status === 401)
 r = await call('POST', '/auth/login', { email: 'ghost@example.com', password: 'whatever1' }); check('login unknown email 401, same message', r.status === 401 && r.json.message === badMsg)
 r = await call('POST', '/auth/login', { email: "x'; DROP TABLE users;--@example.com", password: 'whatever1' }); check('SQL-injection style email is inert', [401, 422].includes(r.status))
 check('users table still intact after injection attempt', (await query('SELECT count(*)::int AS n FROM users')).rows[0].n === 2)
+r = await call('POST', '/auth/login', { email: user.email, password: user.password }); check('login BEFORE verification -> 403 EMAIL_NOT_VERIFIED', r.status === 403 && r.json.code === 'EMAIL_NOT_VERIFIED' && !r.json.token, JSON.stringify(r.json))
 r = await call('POST', '/auth/login', { email: user.email }); check('login missing password 422', r.status === 422)
+
+// ---- email verification at sign-up ----
+const { env: envV } = await import('../src/config/env.js')
+const verifyEmail = (email, otp) => call('POST', '/auth/verify-email', { email, otp })
+const resendCode = (email) => call('POST', '/auth/resend-verification', { email })
+r = await verifyEmail(user.email, '12ab'); check('verify-email rejects a malformed code 422', r.status === 422)
+const wrongCode = signupOtp === "000000" ? "111111" : "000000"
+r = await verifyEmail(user.email, wrongCode); check('wrong signup code -> 400, still unverified', r.status === 400 && (await row('test.user@example.com')).email_verified_at === null)
+check('wrong attempt was counted', (await row('test.user@example.com')).verify_otp_attempts === 1)
+r = await verifyEmail('someone.else@example.com', signupOtp); check('code does not work for another email', r.status === 400)
+r = await resendCode(user.email); const freshOtp = r.json.devOtp
+check('resend issues a new code', r.status === 200 && /^\d{6}$/.test(freshOtp), JSON.stringify(r.json))
+if (freshOtp !== signupOtp) { r = await verifyEmail(user.email, signupOtp); check('the older code stops working after a resend', r.status === 400) }
+r = await resendCode('ghost@example.com'); check('resend for an unknown email: same 200 reply (no enumeration)', r.status === 200 && !r.json.devOtp)
+r = await verifyEmail(user.email, freshOtp)
+const verified = await row('test.user@example.com')
+check('correct code verifies the email', r.status === 200 && r.json.verified === true && verified.email_verified_at && verified.verify_otp_hash === null)
+r = await verifyEmail(user.email, freshOtp); check('a used code cannot be reused', r.status === 400)
+r = await resendCode(user.email); check('resend for an already-verified account sends nothing', r.status === 200 && !r.json.devOtp)
+r = await call('POST', '/auth/login', { email: user.email, password: user.password }); const token1 = r.json.token
+check('login works after verification', r.status === 200 && !!token1 && r.json.user.emailVerified === true, JSON.stringify(r.json))
+r = await call('POST', '/auth/signup', { ...user, email: 'TEST.USER@example.com' }); check('duplicate VERIFIED email (any case) -> 409', r.status === 409 && r.json.fields?.email, JSON.stringify(r.json))
+
+// unverified address can be re-claimed by its real owner (typo / abandoned sign-up)
+r = await call('POST', '/auth/signup', { name: 'Claim A', email: 'claim@example.com', password: 'FirstPassw0rd' }); const claimFirst = r.json.devOtp
+r = await call('POST', '/auth/signup', { name: 'Claim B', email: 'claim@example.com', password: 'SecondPassw0rd' }); const claimOtp = r.json.devOtp
+check('re-signup of an UNVERIFIED address is accepted (201) with a new code', r.status === 201 && /^\d{6}$/.test(claimOtp), JSON.stringify(r.json))
+check('still one row, with the new name', (await query(`SELECT count(*)::int AS n FROM users WHERE email = 'claim@example.com'`)).rows[0].n === 1 && (await row('claim@example.com')).name === 'Claim B')
+await verifyEmail('claim@example.com', claimOtp)
+r = await call('POST', '/auth/login', { email: 'claim@example.com', password: 'FirstPassw0rd' }); check('the earlier sign-up password no longer works', r.status === 401)
+r = await call('POST', '/auth/login', { email: 'claim@example.com', password: 'SecondPassw0rd' }); check('the claiming password works once verified', r.status === 200)
+
+// attempt limit: 5 wrong tries kill the code, even a correct one afterwards
+r = await call('POST', '/auth/signup', { name: 'Lock Me', email: 'lock@example.com', password: 'Passw0rd!x' }); const lockOtp = r.json.devOtp
+const badLock = lockOtp === '222222' ? '333333' : '222222'
+for (let i = 0; i < envV.otpMaxAttempts; i++) await verifyEmail('lock@example.com', badLock)
+r = await verifyEmail('lock@example.com', lockOtp); check('after 5 wrong tries even the right code is rejected', r.status === 400 && (await row('lock@example.com')).email_verified_at === null)
+r = await resendCode('lock@example.com'); r = await verifyEmail('lock@example.com', r.json.devOtp); check('a fresh code (after resend) works again', r.status === 200)
+
+// simultaneous correct submissions: one winner
+r = await call('POST', '/auth/signup', { name: 'Two Taps', email: 'taps@example.com', password: 'Passw0rd!x' })
+const [t1, t2] = await Promise.all([verifyEmail('taps@example.com', r.json.devOtp), verifyEmail('taps@example.com', r.json.devOtp)])
+check('two simultaneous correct submissions: exactly one verifies', [t1.status, t2.status].sort().join() === '200,400', `${t1.status},${t2.status}`)
+
+// expiry
+r = await call('POST', '/auth/signup', { name: 'Late', email: 'late@example.com', password: 'Passw0rd!x' }); const lateOtp = r.json.devOtp
+await query(`UPDATE users SET verify_otp_expires = now() - interval '1 second' WHERE email = 'late@example.com'`)
+r = await verifyEmail('late@example.com', lateOtp); check('expired code rejected', r.status === 400 && (await row('late@example.com')).email_verified_at === null)
+
+// resend cooldown
+envV.otpResendSeconds = 60
+await query(`UPDATE users SET verify_otp_sent_at = NULL WHERE email = 'late@example.com'`)
+r = await resendCode('late@example.com'); check('resend sends a code', r.status === 200 && !!r.json.devOtp)
+r = await resendCode('late@example.com'); check('second resend inside the cooldown sends nothing (same 200 reply)', r.status === 200 && !r.json.devOtp)
+envV.otpResendSeconds = 0
+
+// a password reset proves the address too
+r = await call('POST', '/auth/signup', { name: 'Reset First', email: 'resetfirst@example.com', password: 'Passw0rd!x' })
+r = await call('POST', '/auth/forgot-password', { email: 'resetfirst@example.com' }); const rfOtp = r.json.devOtp
+r = await call('POST', '/auth/verify-otp', { email: 'resetfirst@example.com', otp: rfOtp })
+r = await call('POST', '/auth/reset-password', { token: r.json.resetToken, password: 'BrandNewPass1' })
+check('completing a password reset also verifies the email', r.status === 200 && (await row('resetfirst@example.com')).email_verified_at !== null)
+
 r = await call('POST', '/auth/login', { email: ' TEST.user@example.com ', password: user.password }); check('login 200 (email case/space-insensitive)', r.status === 200 && r.json.token)
 const token2 = r.json.token
 

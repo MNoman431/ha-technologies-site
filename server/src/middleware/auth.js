@@ -17,6 +17,7 @@ export async function requireAuth(req, _res, next) {
 
   const user = await findById(payload.sub)
   if (!user || user.tokenVersion !== payload.ver) throw new AppError(401, 'Your session is no longer valid. Please log in again.')
+  if (!user.emailVerifiedAt) throw new AppError(403, 'Please verify your email address to continue.', undefined, 'EMAIL_NOT_VERIFIED')
   req.user = user
   next()
 }

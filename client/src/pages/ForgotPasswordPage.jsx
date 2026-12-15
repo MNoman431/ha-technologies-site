@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthCard, { FormError } from '../components/auth/AuthCard.jsx'
+import DevOtp from '../components/auth/DevOtp.jsx'
 import OtpInput from '../components/auth/OtpInput.jsx'
 import { Field, PasswordInput, control } from '../components/forms/fields.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -11,17 +12,6 @@ import { forgotPassword, resetPassword, verifyOtp } from '../services/api.js'
 
 const RESEND_SECONDS = 60
 const backToLogin = <Link to="/login" className="font-semibold text-primary hover:underline">Back to log in</Link>
-
-/** Development only: with no SMTP configured the API returns the code so the flow can be tried without email. */
-function DevOtp({ code, hint }) {
-  return (
-    <div className="rounded-sm border border-dashed border-primary/50 bg-accent p-4 text-sm leading-6 text-ink">
-      <p className="font-semibold">Development mode</p>
-      {code && <p className="text-muted-foreground">No email server is configured, so here is your code: <strong className="tracking-widest text-ink">{code}</strong></p>}
-      {hint && <p className="text-muted-foreground">{hint}</p>}
-    </div>
-  )
-}
 
 /** Forgot password in three steps on one page: email → 6-digit code from the email → new password. */
 export default function ForgotPasswordPage() {

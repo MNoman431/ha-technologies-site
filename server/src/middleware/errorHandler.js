@@ -23,6 +23,7 @@ export function errorHandler(err, _req, res, _next) {
     ok: false,
     message: err.expose ? err.message : 'Something went wrong. Please try again.',
     ...(err.fields && { fields: err.fields }),
+    ...(err.expose && err.code && { code: err.code }),
     ...(!env.isProd && status >= 500 && { debug: err.message }),
   })
 }

@@ -46,8 +46,8 @@ export function AuthProvider({ children }) {
     signedOut,
     isAuthenticated: Boolean(user),
     login: async (credentials) => startSession(await api.login(credentials)),
-    /** Creates the account only. The API also returns a token, which is deliberately discarded: users log in afterwards. */
-    signup: async (details) => (await api.signup(details)).user,
+    /** Creates an unverified account and emails a code. No session starts: they verify, then log in. Resolves the API reply. */
+    signup: (details) => api.signup(details),
     /** Used after a password reset, which returns a fresh session. */
     adoptSession: startSession,
     logout: () => { writeToken(null); setToken(null); setUser(null); setSignedOut(true) },

@@ -9,6 +9,8 @@ const COLUMNS = `
   reset_token_hash AS "resetTokenHash",
   reset_token_expires AS "resetTokenExpires",
   otp_sent_at AS "otpSentAt",
+  email_verified_at AS "emailVerifiedAt",
+  verify_otp_sent_at AS "verifySentAt",
   created_at AS "createdAt",
   updated_at AS "updatedAt"`
 
@@ -55,10 +57,54 @@ export async function consumeResetToken(hash, passwordHash) {
     `UPDATE users
         SET password_hash = $2, token_version = token_version + 1,
             reset_token_hash = NULL, reset_token_expires = NULL,
-            otp_hash = NULL, otp_expires = NULL, otp_attempts = 0, updated_at = now()
+            otp_hash = NULL, otp_expires = NULL, otp_attempts = 0,
+            email_verified_at = COALESCE(email_verified_at, now()), -- a reset code was emailed to this address, so it is proven
+            updated_at = now()
       WHERE reset_token_hash = $1 AND reset_token_expires > now()
       RETURNING ${COLUMNS}`,
     [hash, passwordHash],
+  ))
+}
+
+// ---- email verification (sign-up) ---------------------------------------------------------------------------------
+
+/** Someone re-registering an address that was never verified takes over that unverified row (it holds no data yet). */
+export async function reclaimUnverified(id, name, passwordHash) {
+  return one(await query(
+    `UPDATE users SET name = $2, password_hash = $3, token_version = token_version + 1, updated_at = now()
+      WHERE id = $1 AND email_verified_at IS NULL RETURNING ${COLUMNS}`,
+    [id, name, passwordHash],
+  ))
+}
+
+export async function setVerifyOtp(id, hash, expires) {
+  await query(
+    `UPDATE users SET verify_otp_hash = $2, verify_otp_expires = $3, verify_otp_attempts = 0, verify_otp_sent_at = now(), updated_at = now() WHERE id = $1`,
+    [id, hash, expires],
+  )
+}
+
+/** Counts one attempt BEFORE comparing, atomically (parallel guesses can't beat the limit). Only unverified accounts. */
+export async function bumpVerifyAttempt(email, maxAttempts) {
+  return one(await query(
+    `UPDATE users SET verify_otp_attempts = verify_otp_attempts + 1
+      WHERE email = $1 AND email_verified_at IS NULL AND verify_otp_hash IS NOT NULL AND verify_otp_expires > now() AND verify_otp_attempts < $2
+      RETURNING id, verify_otp_hash AS "otpHash", verify_otp_attempts AS attempts`,
+    [email, maxAttempts],
+  ))
+}
+
+export async function clearVerifyOtp(id) {
+  await query(`UPDATE users SET verify_otp_hash = NULL, verify_otp_expires = NULL, verify_otp_attempts = 0, verify_otp_sent_at = NULL WHERE id = $1`, [id])
+}
+
+/** Marks the email verified only if this exact, unexpired code is still live (one winner among simultaneous requests). */
+export async function markVerified(id, otpHash) {
+  return one(await query(
+    `UPDATE users SET email_verified_at = now(), verify_otp_hash = NULL, verify_otp_expires = NULL, verify_otp_attempts = 0, updated_at = now()
+      WHERE id = $1 AND email_verified_at IS NULL AND verify_otp_hash = $2 AND verify_otp_expires > now()
+      RETURNING ${COLUMNS}`,
+    [id, otpHash],
   ))
 }
 
@@ -102,4 +148,4 @@ export async function exchangeOtpForResetToken(id, otpHash, resetHash, resetExpi
 }
 
 /** What the API may ever return about a user. */
-export const toPublicUser = (u) => ({ id: u.id, name: u.name, email: u.email, createdAt: u.createdAt })
+export const toPublicUser = (u) => ({ id: u.id, name: u.name, email: u.email, emailVerified: Boolean(u.emailVerifiedAt), createdAt: u.createdAt })
