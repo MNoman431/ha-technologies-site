@@ -8,7 +8,7 @@ export default function Navbar() {
   const { open, close, toggle } = useMobileMenu()
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-yellow-500">
+    <header className="sticky top-0 z-50 border-b border-border bg-black">
       <div className="container-page flex h-[93px] items-center justify-between">
         <Logo />
         <DesktopNav />
