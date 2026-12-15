@@ -8,13 +8,13 @@ export default function Navbar() {
   const { open, close, toggle } = useMobileMenu()
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white">
+    <header className="sticky top-0 z-50 border-b border-border bg-[#0f172a]">
       <div className="container-page flex h-[93px] items-center justify-between">
         <Logo />
         <DesktopNav />
         <button
           type="button"
-          className="grid h-11 w-11 place-items-center rounded text-ink lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded text-white lg:hidden"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
           aria-controls="mobile-menu"
