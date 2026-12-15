@@ -73,3 +73,22 @@ Chat retrieval combines BM25 (keywords, in memory from `kb.json`) with cosine si
 3. `npm run build:kb && npm run index:kb` — incremental: only new/changed chunks are embedded, removed chunks are deleted, nothing is duplicated (`-- --dry-run` previews, `-- --force` re-embeds all).
 4. `npm run calibrate:vectors` — compares BM25 vs hybrid on paraphrased questions and suggests `VECTOR_MIN_SIMILARITY`. Until that is set, vectors only improve ranking; BM25 alone decides whether a question is answerable.
 5. `npm run test:hybrid` — plumbing tests on a throw-away table (fake embedder, no key needed).
+
+## ClickUp task -> Pull Request (webhook)
+Tag a ClickUp task `ai-ui` and a Pull Request with the UI change appears, without opening GitHub.
+
+```
+ClickUp (taskCreated / taskTagUpdated)
+   -> POST /api/webhooks/clickup        verifies X-Signature, re-reads the task, checks list + tag + open
+   -> GitHub repository_dispatch        event "clickup-ui-task", payload { task_id, task_title, more_detail }
+   -> .github/workflows/clickup-ui-task.yml   Groq edit of client/src, npm run build, PR on ai/clickup-<id>-<slug>
+```
+Nothing is merged automatically. The workflow also runs hourly as a safety net, and `workflow_dispatch` is still there for manual tests.
+
+**Environment variables (backend / Vercel):** `CLICKUP_WEBHOOK_SECRET`, `CLICKUP_API_TOKEN`, `CLICKUP_LIST_ID`, `GITHUB_DISPATCH_TOKEN`
+(optional: `CLICKUP_TAG`, `GITHUB_REPO`, `GITHUB_DISPATCH_EVENT`). With any of the first four missing the endpoint answers 503 and does nothing.
+`GITHUB_DISPATCH_TOKEN` is a fine-grained personal access token limited to this repository with **Contents: Read and write**.
+
+**Register the webhook** (after the backend is deployed): `npm run webhook:clickup -- register https://<backend>/api/webhooks/clickup`.
+It prints the signing secret once; put it in `CLICKUP_WEBHOOK_SECRET`. `list` and `delete <id>` manage existing webhooks.
+Tests: `npm run test:webhook` (signature, filtering, retries, no secret in logs; stubbed ClickUp/GitHub, no network).

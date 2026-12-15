@@ -14,9 +14,14 @@
  * Env (secrets come from GitHub Actions secrets; none are ever printed):
  *   GROQ_API_KEY          required
  *   GITHUB_TOKEN / GH_TOKEN  required (gh CLI + git push)
- *   CLICKUP_API_TOKEN     required for scheduled runs (fetch tasks), optional for manual runs (comment on the task)
- *   CLICKUP_LIST_ID       scheduled runs: the list to scan   (or CLICKUP_TEAM_ID to scan a whole workspace)
- *   TASK_ID / TASK_TITLE / TASK_DESCRIPTION   manual run (workflow_dispatch); when TASK_ID is set no ClickUp fetch happens
+ *   CLICKUP_API_TOKEN     required for scheduled and webhook runs (fetch/verify tasks), optional for manual runs (comment on the task)
+ *   CLICKUP_LIST_ID       the list to scan / the only list webhook tasks may come from (or CLICKUP_TEAM_ID to scan a whole workspace)
+ *   EVENT_NAME            github.event_name. Three ways to run:
+ *                           repository_dispatch  webhook: ClickUp -> the Vercel API -> here. TASK_ID is re-read from ClickUp and must be
+ *                                                in the list, tagged, and open; a branch/PR that already exists makes it a no-op.
+ *                           workflow_dispatch    manual test with TASK_ID / TASK_TITLE / TASK_DESCRIPTION; no ClickUp fetch
+ *                           schedule             safety net: scans the list for tagged tasks the webhook missed
+ *   TASK_ID / TASK_TITLE / TASK_DESCRIPTION   the task for the two dispatch modes (webhook titles/details are only a fallback display)
  *   GROQ_MODEL            default openai/gpt-oss-120b
  *   CLICKUP_TAG           default ai-ui          CLICKUP_FAILED_TAG  default ai-ui-failed
  *   BASE_BRANCH           default main           MAX_TASKS_PER_RUN   default 1
@@ -90,6 +95,30 @@ async function fetchTasks() {
   return (data?.tasks ?? [])
     .filter((t) => !['closed', 'done'].includes(String(t.status?.type ?? '').toLowerCase()))
     .map((t) => ({ id: t.id, title: t.name ?? '', description: t.markdown_description ?? t.text_content ?? t.description ?? '', url: t.url }))
+}
+
+/** Pure check used for webhook runs: why a task must NOT be processed, or null. Exported for tests. */
+export function taskProblem(task, { listId, tag }) {
+  if (!task) return 'task not found'
+  if (listId && String(task.list?.id) !== String(listId)) return 'task is not in the configured list'
+  if (!(task.tags ?? []).some((t) => String(t.name).toLowerCase() === tag)) return `task has no "${tag}" tag`
+  if (['closed', 'done'].includes(String(task.status?.type ?? '').toLowerCase())) return 'task is closed'
+  return null
+}
+
+/** Webhook runs never trust the dispatch payload for the task's content: read it from ClickUp again and re-check it. */
+async function loadWebhookTask(id) {
+  if (!cfg.clickupToken) throw new Error('CLICKUP_API_TOKEN is required to verify webhook tasks')
+  let task
+  try {
+    task = await clickup('GET', `/task/${encodeURIComponent(id)}?include_markdown_description=true`)
+  } catch (err) {
+    if (/-> (404|403)$/.test(err.message)) return { skip: 'task not found' }
+    throw err
+  }
+  const problem = taskProblem(task, { listId: cfg.listId, tag: cfg.tag })
+  if (problem) return { skip: problem }
+  return { task: { id: task.id, title: task.name ?? '', description: task.markdown_description ?? task.text_content ?? task.description ?? '', url: task.url } }
 }
 
 async function commentOnTask(taskId, text) {
@@ -392,11 +421,19 @@ async function processTask(task, { manual }) {
 
 // ---------- main ----------
 async function main() {
-  const manual = Boolean(process.env.TASK_ID)
-  const tasks = manual
-    ? [{ id: process.env.TASK_ID, title: process.env.TASK_TITLE || '', description: process.env.TASK_DESCRIPTION || '' }]
-    : await fetchTasks()
-  log(manual ? 'manual run' : `${tasks.length} open task(s) tagged "${cfg.tag}"`)
+  const mode = !process.env.TASK_ID ? 'schedule' : process.env.EVENT_NAME === 'repository_dispatch' ? 'webhook' : 'manual'
+  const manual = mode === 'manual'
+  let tasks
+  if (mode === 'manual') {
+    tasks = [{ id: process.env.TASK_ID, title: process.env.TASK_TITLE || '', description: process.env.TASK_DESCRIPTION || '' }]
+  } else if (mode === 'webhook') {
+    const { task, skip } = await loadWebhookTask(process.env.TASK_ID)
+    if (skip) { log(`webhook for task ${process.env.TASK_ID} ignored: ${skip}`); return }
+    tasks = [task]
+  } else {
+    tasks = await fetchTasks()
+  }
+  log(mode === 'schedule' ? `schedule: ${tasks.length} open task(s) tagged "${cfg.tag}"` : `${mode} run`)
 
   let handled = 0
   let failures = 0
@@ -416,7 +453,7 @@ async function main() {
     }
   }
   log(`done: ${handled} handled, ${failures} failed`)
-  if (failures && manual) process.exitCode = 1
+  if (failures && mode !== 'schedule') process.exitCode = 1 // make a failed webhook/manual run visible in the Actions list
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

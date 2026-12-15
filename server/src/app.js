@@ -5,6 +5,7 @@ import { env } from './config/env.js'
 import { errorHandler, notFound } from './middleware/errorHandler.js'
 import { initDatabase } from './db/init.js'
 import routes from './routes/index.js'
+import clickupWebhookRoutes from './routes/clickupWebhook.routes.js'
 
 export function createApp() {
   const app = express()
@@ -20,6 +21,8 @@ export function createApp() {
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   }))
+  // Webhooks first: they need the raw body for signature checks, which express.json() would consume.
+  app.use('/api/webhooks', clickupWebhookRoutes)
   app.use(express.json({ limit: '10kb' }))
 
   app.use('/api', routes)
@@ -38,7 +41,8 @@ const ensureDatabase = () => (ready ??= initDatabase().catch((err) => { ready = 
 
 export default async function handler(req, res) {
   try {
-    await ensureDatabase()
+    // The webhook never touches the database, so it must not wait on (or fail with) a sleeping Neon instance.
+    if (!String(req.url).startsWith('/api/webhooks/')) await ensureDatabase()
   } catch (err) {
     console.error(`[db] unavailable: ${err.message}`)
     return res.status(503).json({ ok: false, message: 'The service is temporarily unavailable. Please try again shortly.' })

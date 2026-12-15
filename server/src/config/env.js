@@ -65,6 +65,17 @@ export const env = {
   },
   // Semantic search for the chatbot (pgvector). Optional: with no embedding key, or HYBRID_SEARCH=off, retrieval is BM25 only.
   embedding: embeddingConfig(),
+  // ClickUp -> GitHub Actions automation (POST /api/webhooks/clickup). All optional: with any of the first four missing the
+  // endpoint answers 503 and does nothing. githubToken is a fine-grained PAT (this repo only, Contents: read & write), NOT Actions' GITHUB_TOKEN.
+  clickup: {
+    webhookSecret: process.env.CLICKUP_WEBHOOK_SECRET || '',
+    apiToken: process.env.CLICKUP_API_TOKEN || '',
+    listId: process.env.CLICKUP_LIST_ID || '',
+    githubToken: process.env.GITHUB_DISPATCH_TOKEN || '',
+    tag: (process.env.CLICKUP_TAG || 'ai-ui').toLowerCase(),
+    repo: process.env.GITHUB_REPO || 'MNoman431/ha-technologies-site',
+    dispatchEvent: process.env.GITHUB_DISPATCH_EVENT || 'clickup-ui-task',
+  },
   smtp: {
     host: process.env.SMTP_HOST || '',
     port: int(process.env.SMTP_PORT, 587),

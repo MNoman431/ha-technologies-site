@@ -13,7 +13,9 @@
     "db:vector": "node --env-file-if-exists=.env scripts/db-vector.mjs",
     "index:kb": "node --env-file-if-exists=.env scripts/index-knowledge.mjs",
     "test:hybrid": "node --env-file-if-exists=.env scripts/hybrid-eval.mjs",
-    "calibrate:vectors": "node --env-file-if-exists=.env scripts/calibrate-vectors.mjs"
+    "calibrate:vectors": "node --env-file-if-exists=.env scripts/calibrate-vectors.mjs",
+    "test:webhook": "node scripts/webhook-eval.mjs",
+    "webhook:clickup": "node --env-file-if-exists=.env scripts/clickup-webhook.mjs"
   },
   "engines": {
     "node": ">=20.6"
