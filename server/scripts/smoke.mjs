@@ -224,6 +224,14 @@ let limited = 0
 for (let i = 0; i < 12; i++) { r = await call('POST', '/auth/forgot-password', { email: 'spam@example.com' }); if (r.status === 429) limited++ }
 check('forgot-password is rate limited (429)', limited > 0 && r.json?.ok === false)
 
+// ---- consultation enquiries with SMTP not configured: saved, emails recorded as skipped (full coverage: npm run test:inquiry) ----
+process.env.DISABLE_RATE_LIMIT = '1'
+r = await call('POST', '/inquiries', { services: ['seo'], priority: 'Increase online sales', location: 'Lahore', about: 'Smoke test brief', name: 'Smoke Test', email: 'smoke.inq@example.com' })
+check('enquiry without SMTP -> 201 and persisted', r.status === 201 && /^HA-/.test(r.json?.reference || '') && r.json.confirmationEmailSent === false, JSON.stringify(r.json))
+const inq = (await query('SELECT * FROM inquiries WHERE email = $1', ['smoke.inq@example.com'])).rows[0]
+check('enquiry row saved with emails marked skipped', inq && inq.team_email_status === 'skipped' && inq.confirmation_email_status === 'skipped' && inq.status === 'new', JSON.stringify(inq))
+r = await call('POST', '/inquiries', { services: [], name: 'x' }); check('enquiry validation 422 with fields', r.status === 422 && r.json.fields?.services)
+
 server.close(); await pglite.close()
 console.log(failed ? `\n${failed} FAILED` : '\nAll checks passed')
 process.exit(failed ? 1 : 0)

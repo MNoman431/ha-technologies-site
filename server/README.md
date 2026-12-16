@@ -54,6 +54,14 @@ Table `users`: `id uuid`, `name`, `email` (lowercase, unique index → duplicate
 ## Tests
 `npm run test:smoke` runs the whole auth API against an in-memory PostgreSQL (PGlite) — no Neon account or network needed. It covers signup/login/me/forgot/reset, unique-constraint 409s, concurrent signups and concurrent reset redemptions, expiry, revocation, CORS, rate limits and a database outage (503).
 
+## Consultation enquiries — `POST /api/inquiries`
+The 4-step "Let's make it happen" wizard (Services, Goals, Contact, Review) posts here.
+- **Saved first:** the lead is validated and written to the `inquiries` table (migration `004_inquiries.sql`: services, follow-up answers as JSON, goals, contact details, `status` new/contacted/qualified/won/lost/spam, timestamps). It gets a reference like `HA-7K3QX9`.
+- **Then two emails:** a notification to `INQUIRY_NOTIFY_TO` (falls back to `SMTP_USER`; Reply-To is the visitor) and a confirmation to the visitor. Their outcome is stored on the row (`team_email_status`, `confirmation_email_status`: sent / failed / skipped). SMTP trouble never fails the request: the visitor still gets 201 and the lead is saved.
+- **Guards:** per-IP limit (6 per 15 min), at most 3 enquiries per email address per hour (`INQUIRY_MAX_PER_EMAIL_HOUR`), a honeypot field, a service allow-list (keep `services/inquiry.constants.js` in step with the client's `formData.js`), length caps, and HTML-escaped email bodies.
+- **Check:** `npm run test:inquiry` (validation, persistence, real SMTP to a local fake mail server, SMTP-down behaviour).
+- **Reading leads for now:** `SELECT reference, name, email, services, status, created_at FROM inquiries ORDER BY created_at DESC;` (there is no admin UI yet).
+
 ## Chatbot (RAG) — `POST /api/chat`
 Body `{ "message": "…", "history": [{ "role": "user|assistant", "content": "…" }] }` → `{ ok, answer, sources: [{ title, url }], mode }`.
 - **Knowledge base:** `npm run build:kb` chunks the site's own content (services, products, company pages, case studies, FAQs, blog) from `client/src/data` into `src/knowledge/kb.json` (~1,000 chunks). Re-run it after content changes.

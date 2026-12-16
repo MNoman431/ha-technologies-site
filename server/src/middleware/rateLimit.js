@@ -20,5 +20,7 @@ export const resetLimiter = limiter(15, 8, 'Too many reset requests. Please wait
 export const verifyLimiter = limiter(15, 20, 'Too many attempts. Please wait a few minutes and try again.')
 /** Public chat: generous for real visitors, tight enough to protect the LLM budget. */
 export const chatLimiter = limiter(1, 15, 'You’re sending messages very quickly. Please wait a moment and try again.')
+/** Consultation wizard: a real visitor sends one or two; this stops one IP filling the table and our inboxes. */
+export const inquiryLimiter = limiter(15, 6, 'You’ve sent several requests in a short time. Please wait a few minutes and try again, or call us.')
 /** ClickUp webhook: a burst of task edits is normal, a flood is not (the signature check also rejects strangers cheaply). */
 export const webhookLimiter = limiter(1, 60, 'Too many webhook calls.')

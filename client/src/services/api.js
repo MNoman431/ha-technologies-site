@@ -39,11 +39,12 @@ export const getServices = () => (USE_API ? request('/services') : delay(service
 /** GET /api/projects */
 export const getProjects = () => (USE_API ? request('/projects') : delay(projects))
 
-/** POST /api/inquiries — payload: { name, email, phone?, services: string[], message } */
-export const submitInquiry = (payload) =>
-  USE_API
-    ? request('/inquiries', { method: 'POST', body: JSON.stringify(payload) })
-    : delay({ ok: true, received: payload }, 600)
+/**
+ * POST /api/inquiries — the 4-step consultation wizard (services, answers, goals, contact details).
+ * Resolves { ok, reference, confirmationEmailSent }. Always calls the API, even while USE_API is false for the content
+ * helpers: a pretend success here would quietly drop a real lead.
+ */
+export const submitInquiry = (payload) => request('/inquiries', { method: 'POST', body: JSON.stringify(payload) })
 
 /** POST /api/applications — payload: { name, email, phone?, discipline, link, message } */
 export const submitApplication = (payload) =>

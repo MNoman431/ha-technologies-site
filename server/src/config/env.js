@@ -76,6 +76,12 @@ export const env = {
     repo: process.env.GITHUB_REPO || 'MNoman431/ha-technologies-site',
     dispatchEvent: process.env.GITHUB_DISPATCH_EVENT || 'clickup-ui-task',
   },
+  // Consultation wizard (POST /api/inquiries). Team notifications go to INQUIRY_NOTIFY_TO (comma-separated); if unset they go to the
+  // SMTP login mailbox, and if that is unset too the lead is still saved but no team email is sent.
+  inquiry: {
+    notifyTo: list(process.env.INQUIRY_NOTIFY_TO, process.env.SMTP_USER ? [process.env.SMTP_USER] : []),
+    perEmailPerHour: int(process.env.INQUIRY_MAX_PER_EMAIL_HOUR, 3),
+  },
   smtp: {
     host: process.env.SMTP_HOST || '',
     port: int(process.env.SMTP_PORT, 587),

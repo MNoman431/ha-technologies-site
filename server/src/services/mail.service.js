@@ -9,6 +9,10 @@ const transport = smtpConfigured
       port: env.smtp.port,
       secure: env.smtp.secure,
       auth: env.smtp.user ? { user: env.smtp.user, pass: env.smtp.pass } : undefined,
+      // Fail fast: a hung SMTP server must not hold a request (or a serverless function) open for minutes.
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 20_000,
     })
   : null
 
@@ -87,3 +91,15 @@ export const sendPasswordOtp = (args) => sendOtpEmail('reset', args)
 export const sendVerificationOtp = (args) => sendOtpEmail('verify', args)
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+
+/**
+ * Generic send used by the enquiry emails. Resolves { delivered: true } when SMTP accepted it, { delivered: false, skipped: true }
+ * when SMTP is not configured (the caller records that), and THROWS on an SMTP error so the caller can record "failed".
+ */
+export async function sendMail({ to, subject, text, html, replyTo }) {
+  if (!transport) return { delivered: false, skipped: true }
+  await transport.sendMail({ from: env.smtp.from, to, subject, text, html, ...(replyTo && { replyTo }) })
+  return { delivered: true }
+}
+
+export { escapeHtml }

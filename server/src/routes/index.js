@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { query } from '../db/index.js'
 import authRoutes from './auth.routes.js'
 import chatRoutes from './chat.routes.js'
+import inquiryRoutes from './inquiry.routes.js'
 
 const router = Router()
 
@@ -12,6 +13,7 @@ router.get('/health', async (_req, res) => {
 })
 router.use('/auth', authRoutes)
 router.use('/chat', chatRoutes)
-// Next: router.use('/services', ...), router.use('/projects', ...), router.use('/inquiries', ...)
+router.use('/inquiries', inquiryRoutes)
+// Next: router.use('/services', ...), router.use('/projects', ...)
 
 export default router

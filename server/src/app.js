@@ -23,6 +23,8 @@ export function createApp() {
   }))
   // Webhooks first: they need the raw body for signature checks, which express.json() would consume.
   app.use('/api/webhooks', clickupWebhookRoutes)
+  // The consultation wizard carries a free-text brief (up to 5,000 characters) plus answers, so it gets a roomier limit.
+  app.use('/api/inquiries', express.json({ limit: '48kb' }))
   app.use(express.json({ limit: '10kb' }))
 
   app.use('/api', routes)

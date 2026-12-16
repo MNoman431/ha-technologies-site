@@ -15,7 +15,8 @@
     "test:hybrid": "node --env-file-if-exists=.env scripts/hybrid-eval.mjs",
     "calibrate:vectors": "node --env-file-if-exists=.env scripts/calibrate-vectors.mjs",
     "test:webhook": "node scripts/webhook-eval.mjs",
-    "webhook:clickup": "node --env-file-if-exists=.env scripts/clickup-webhook.mjs"
+    "webhook:clickup": "node --env-file-if-exists=.env scripts/clickup-webhook.mjs",
+    "test:inquiry": "node --env-file-if-exists=.env scripts/inquiry-eval.mjs"
   },
   "engines": {
     "node": ">=20.6"

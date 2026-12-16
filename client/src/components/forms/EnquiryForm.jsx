@@ -3,6 +3,7 @@ import {
   allServices, budgets, currencies, formSteps, industryOptions, priorities, questionsFor, serviceGroups, startOptions,
 } from '../../data/formData.js'
 import Button from '../ui/Button.jsx'
+import { site } from '../../data/siteData.js'
 import Icon from '../ui/Icon.jsx'
 
 const control =
@@ -176,28 +177,73 @@ function ReviewStep({ f }) {
   )
 }
 
+const nextSteps = [
+  'A consultant reads your brief and prepares questions for you.',
+  'We reply within one working day.',
+  'We set up a short discovery call at a time that suits you.',
+]
+
+/** Shown once the brief is saved: confirmation, what happens next, and a way to talk to someone right away. */
+function ThankYou({ result, onReset }) {
+  return (
+    <div className="rounded-md border border-border border-t-[3px] border-t-primary bg-white p-6 shadow-pop md:p-9" role="status" aria-live="polite">
+      <div className="text-center">
+        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-accent text-primary"><Icon name="check" size={24} /></span>
+        <h3 className="mt-5 font-display text-2xl font-medium text-ink">Thanks for getting in touch.</h3>
+        <p className="mt-2 text-muted-foreground">Your brief is with our team.</p>
+        {result?.reference && (
+          <p className="mt-3 text-sm text-muted-foreground">Your reference: <strong className="font-semibold tracking-wide text-ink">{result.reference}</strong></p>
+        )}
+        {result?.email && (
+          <p className="mt-1 text-sm text-muted-foreground [overflow-wrap:anywhere]">
+            {result.confirmationEmailSent
+              ? <>We’ve emailed a confirmation to <span className="font-medium text-ink">{result.email}</span>.</>
+              : 'Your brief is saved. We couldn’t send the confirmation email, but our team has your details.'}
+          </p>
+        )}
+      </div>
+
+      <div className="mt-7 border-t border-border pt-6">
+        <p className="text-sm font-semibold text-ink">What happens next</p>
+        <ol className="mt-3 space-y-3">
+          {nextSteps.map((s, i) => (
+            <li key={s} className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
+              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-white">{i + 1}</span>
+              {s}
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="mt-7 rounded-sm border border-border bg-muted p-5 text-center">
+        <p className="font-display text-base font-semibold text-ink">Prefer to talk now?</p>
+        <p className="mt-1 text-sm text-muted-foreground">Call us and a consultant will pick up your brief.</p>
+        <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Button as="a" href={site.phoneHref} arrow={false}><Icon name="phone" size={16} />{site.phone}</Button>
+          <a href={`mailto:${site.email}?subject=${encodeURIComponent(`My brief ${result?.reference ?? ''}`.trim())}`} className="text-sm font-semibold text-primary hover:underline">{site.email}</a>
+        </div>
+      </div>
+
+      <div className="mt-6 text-center">
+        <button type="button" onClick={onReset} className="text-sm font-semibold text-primary hover:underline">Send another enquiry</button>
+      </div>
+    </div>
+  )
+}
+
 export default function EnquiryForm() {
   const f = useEnquiryForm()
   const { step, status } = f
   const last = step === formSteps.length - 1
 
-  if (status === 'success') {
-    return (
-      <div className="rounded-md border border-border border-t-[3px] border-t-primary bg-white p-8 text-center shadow-pop md:p-12" role="status">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-accent text-primary"><Icon name="check" size={24} /></span>
-        <h3 className="mt-5 font-display text-2xl font-medium text-ink">Thank you. Your brief is with our team.</h3>
-        <p className="mt-2 text-muted-foreground">A consultant will reply within one working day.</p>
-        <button type="button" onClick={f.reset} className="mt-6 text-sm font-semibold text-primary hover:underline">Send another enquiry</button>
-      </div>
-    )
-  }
+  if (status === 'success') return <ThankYou result={f.result} onReset={f.reset} />
 
   return (
     <form
       onSubmit={(e) => { e.preventDefault(); last ? f.submit() : f.next() }}
       noValidate
       aria-label="Project enquiry"
-      className="rounded-md border border-border bg-white p-6 shadow-pop md:p-7"
+      className="relative rounded-md border border-border bg-white p-6 shadow-pop md:p-7"
     >
       <div className="flex items-start justify-between">
         <div>
@@ -226,6 +272,11 @@ export default function EnquiryForm() {
         {step === 3 && <ReviewStep f={f} />}
       </div>
 
+      {/* Honeypot: invisible and unreachable for people; bots tend to fill every field. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>Leave this empty<input type="text" name="botcheck" tabIndex={-1} autoComplete="off" value={f.values.botcheck} onChange={(e) => f.setField('botcheck', e.target.value)} /></label>
+      </div>
+
       <div className="mt-5 border-t border-border pt-5">
         <div className="flex gap-3">
           {step > 0 && <Button variant="ghost" arrow={false} onClick={f.back} className="px-5">Back</Button>}
@@ -234,7 +285,7 @@ export default function EnquiryForm() {
             <Icon name="arrow" size={16} />
           </Button>
         </div>
-        {status === 'error' && <p role="alert" className="mt-3 text-center text-sm text-red-600">Something went wrong. Please try again.</p>}
+        {status === 'error' && <p role="alert" className="mt-3 text-center text-sm text-red-600">{f.message || 'Something went wrong. Please try again.'}</p>}
         <p className="mt-4 flex items-center justify-center gap-2 text-[11px] text-muted-foreground">
           <Icon name="shield" size={14} />Direct to our team. Your details stay private.
         </p>
