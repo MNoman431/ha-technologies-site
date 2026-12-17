@@ -11,7 +11,7 @@ export default function ProjectsSection({ projects }) {
         <SectionHeading eyebrow={work.eyebrow} title={work.title}>
           <div className="md:text-right"><TextLink href="/case-studies/" className="text-[15px]">{work.cta}</TextLink></div>
         </SectionHeading>
-        <RevealGroup className="mt-[58px] grid gap-6 md:grid-cols-3">
+        <RevealGroup className="mt-[58px] grid gap-8 md:grid-cols-3">
           {projects.map((p) => <ProjectCard key={p.id} {...p} />)}
         </RevealGroup>
       </div>

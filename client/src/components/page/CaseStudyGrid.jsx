@@ -12,7 +12,7 @@ export default function CaseStudyGrid({ eyebrow, title, cta }) {
         <SectionHeading eyebrow={eyebrow} title={title}>
           {cta && <div className="md:text-right"><TextLink href={cta.href} className="text-[15px]">{cta.label}</TextLink></div>}
         </SectionHeading>
-        <RevealGroup className="mt-[58px] grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <RevealGroup className="mt-[58px] grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((c) => <ProjectCard key={c.id} {...c} />)}
         </RevealGroup>
       </div>
