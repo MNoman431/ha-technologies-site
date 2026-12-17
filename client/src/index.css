@@ -96,13 +96,34 @@
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track { animation-play-state: paused; }
 /* padding-right equals the gap, so each copy is the same width and the -50% loop point is exact */
-.marquee-list { display: flex; flex-shrink: 0; align-items: center; gap: 3rem; padding-right: 3rem; }
+.marquee-list { display: flex; flex-shrink: 0; align-items: center; gap: var(--marquee-gap, 3rem); padding-right: var(--marquee-gap, 3rem); }
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
+/* ---- Cubes graphic (team section): rows drift in different directions, a light pulse crosses the middle row ---- */
+.cubes-row { will-change: transform; }
+.cubes-row-a { animation: cubes-drift-right 11s ease-in-out infinite alternate; }
+.cubes-row-b { animation: cubes-drift-left 13s ease-in-out infinite alternate; }
+.cubes-row-c { animation: cubes-drift-right 15s ease-in-out infinite alternate; }
+.cubes-glow { opacity: 0; animation: cubes-glow var(--cycle, 5.2s) ease-in-out var(--delay, 0s) infinite; }
+.cubes-line-pulse { stroke-dasharray: 14 86; animation: cubes-line 5.2s linear infinite; filter: drop-shadow(0 0 4px oklch(85% 0.1 185)); }
+
+@keyframes cubes-drift-right { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+@keyframes cubes-drift-left { from { transform: translateX(14px); } to { transform: translateX(-14px); } }
+@keyframes cubes-glow {
+  0%, 38%, 100% { opacity: 0; }
+  18% { opacity: var(--peak, 0.8); }
+}
+@keyframes cubes-line {
+  from { stroke-dashoffset: 14; }
+  to { stroke-dashoffset: -86; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .cubes-row, .cubes-line-pulse { animation: none; }
+  .cubes-glow { animation: none; opacity: calc(var(--peak, 0.8) * 0.25); }
   .marquee { display: block; padding-inline: 1rem; -webkit-mask-image: none; mask-image: none; }
   .marquee-track { animation: none; width: 100%; justify-content: center; }
   .marquee-list { flex: 0 1 auto; max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2.5rem; padding-right: 0; }

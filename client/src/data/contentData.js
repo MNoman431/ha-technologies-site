@@ -189,9 +189,14 @@ export const industries = {
   items: ['Real estate', 'Healthcare', 'Ecommerce', 'Banking & insurance', 'Food & beverages', 'Non-profit organizations'],
 }
 
-export const affiliations = [
-  'AWS Partner', 'Google Partner', 'Meta Business Partner', 'Microsoft Solutions Partner', 'P@SHA',
-  'Pakistan Software Export Board', 'ISO 27001', 'ISO 9001', 'SECP',
+// Partner marks for the affiliations marquee. Set `logo` to a file in /public/logos/ (e.g. '/logos/aws-partner.svg') to replace a text badge.
+export const partnerLogos = [
+  { id: 'aws', name: 'AWS Partner Network', badge: 'aws', logo: null },
+  { id: 'google', name: 'Google Partner', badge: 'google', logo: null },
+  { id: 'meta', name: 'Meta Business Partner', badge: 'meta', logo: null },
+  { id: 'microsoft', name: 'Microsoft Solutions Partner', badge: 'microsoft', logo: null },
+  { id: 'pasha', name: 'P@SHA (Pakistan IT Industry Association)', badge: 'pasha', logo: null },
+  { id: 'pseb', name: 'Pakistan Software Export Board (PSEB)', badge: 'pseb', logo: null },
 ]
 
 export const contact = {

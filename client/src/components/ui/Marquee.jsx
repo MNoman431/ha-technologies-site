@@ -4,16 +4,22 @@
  * prefers-reduced-motion it becomes a static, wrapping list (see index.css). The duplicate is aria-hidden so screen readers
  * hear each item once.
  *
- *  items: string[]   label: accessible name for the group   secondsPerItem: lower = faster
+ *  items: string[] (or objects with an `id`, drawn by renderItem)   label: accessible name for the group
+ *  secondsPerItem: lower = faster   renderItem: (item) => node, for logo/badge items
+ *  The gap between items comes from the CSS variable --marquee-gap (default 3rem), settable through className.
  */
-export default function Marquee({ items, label, secondsPerItem = 3.2, className = '' }) {
+export default function Marquee({ items, label, secondsPerItem = 3.2, className = '', renderItem }) {
   const row = (hidden) => (
     <ul className="marquee-list" aria-hidden={hidden || undefined}>
-      {items.map((item) => (
-        <li key={item} className="marquee-item whitespace-nowrap font-display text-lg font-semibold text-foreground/40 transition-colors hover:text-foreground/75">
-          {item}
-        </li>
-      ))}
+      {items.map((item) =>
+        renderItem ? (
+          <li key={item.id} className="marquee-item whitespace-nowrap">{renderItem(item)}</li>
+        ) : (
+          <li key={item} className="marquee-item whitespace-nowrap font-display text-lg font-semibold text-foreground/40 transition-colors hover:text-foreground/75">
+            {item}
+          </li>
+        ),
+      )}
     </ul>
   )
   return (
